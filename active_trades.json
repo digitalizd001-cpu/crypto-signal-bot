@@ -274,5 +274,25 @@
     "timeout_warned": false,
     "opened_ts": 1795791734.852664,
     "opened_at": "18:32:14 | 2026/11/27"
+  },
+  "TIA/USDT": {
+    "mode": "ULTRA_FAST",
+    "direction": "LONG",
+    "fa_speed": "\u0633\u06cc\u06af\u0646\u0627\u0644 \u0641\u0648\u0642 \u0633\u0631\u06cc\u0639",
+    "entry": 0.3334,
+    "sl": 0.325065,
+    "tp1": 0.35173699999999997,
+    "tp2": 0.361739,
+    "tp3": 0.3767419999999999,
+    "tp1_pct": 5.5,
+    "tp3_pct": 13.0,
+    "sl_pct": 2.5,
+    "max_tp1_mins": 30,
+    "leverage": 5,
+    "tp1_hit": false,
+    "risk_free": false,
+    "timeout_warned": false,
+    "opened_ts": 1795922198.052666,
+    "opened_at": "06:46:38 | 2026/11/29"
   }
 }

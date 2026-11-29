@@ -1,11 +1,11 @@
 {
-  "date": "2026-11-27",
-  "total_dispatched": 3,
+  "date": "2026-11-29",
+  "total_dispatched": 1,
   "shifts": {
     "1": {
       "count": 1,
       "symbols": [
-        "UNI/USDT"
+        "TIA/USDT"
       ]
     },
     "2": {
@@ -13,11 +13,8 @@
       "symbols": []
     },
     "3": {
-      "count": 2,
-      "symbols": [
-        "SEI/USDT",
-        "BOME/USDT"
-      ]
+      "count": 0,
+      "symbols": []
     }
   }
 }
