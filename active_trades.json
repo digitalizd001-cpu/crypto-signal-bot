@@ -294,5 +294,25 @@
     "timeout_warned": false,
     "opened_ts": 1795922198.052666,
     "opened_at": "06:46:38 | 2026/11/29"
+  },
+  "PEPE/USDT": {
+    "mode": "FAST",
+    "direction": "LONG",
+    "fa_speed": "\u0633\u06cc\u06af\u0646\u0627\u0644 \u0633\u0631\u06cc\u0639",
+    "entry": 3.8382e-06,
+    "sl": 3.703863e-06,
+    "tp1": 4.1260649999999994e-06,
+    "tp2": 4.298784000000001e-06,
+    "tp3": 4.529076e-06,
+    "tp1_pct": 7.5,
+    "tp3_pct": 18.0,
+    "sl_pct": 3.5000000000000004,
+    "max_tp1_mins": 180,
+    "leverage": 5,
+    "tp1_hit": false,
+    "risk_free": false,
+    "timeout_warned": false,
+    "opened_ts": 1796096810.964268,
+    "opened_at": "07:16:50 | 2026/12/01"
   }
 }
