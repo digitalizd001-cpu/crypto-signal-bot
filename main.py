@@ -14,17 +14,16 @@ GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 MAX_DAILY_SIGNALS = 15
 SIGNALS_PER_SHIFT = 5
 
-# تنظیمات دو مدل سرعت (هم برای پامپ LONG و هم برای دامپ SHORT - هر دو بالای 5% حرکت)
 MOVE_PROFILES = {
     "ULTRA_FAST": {
         "fa_speed": "سیگنال فوق سریع",
         "en_tag": "ULTRA-FAST (≤ 30m)",
         "timeframe": "5m",
         "window_label": "حداکثر ۳۰ دقیقه (≤ 30 Min)",
-        "sl_pct": 0.025,       # 2.5% حد ضرر
-        "tp1_pct": 0.055,      # 5.5% تارگت اول
-        "tp2_pct": 0.085,      # 8.5% تارگت دوم
-        "tp3_pct": 0.130,      # 13.0% تارگت سوم
+        "sl_pct": 0.025,
+        "tp1_pct": 0.055,
+        "tp2_pct": 0.085,
+        "tp3_pct": 0.130,
         "max_tp1_mins": 30,
         "risk_text": "🟡 ULTRA VELOCITY (نوسان لحظه‌ای)"
     },
@@ -33,10 +32,10 @@ MOVE_PROFILES = {
         "en_tag": "FAST (1h - 3h)",
         "timeframe": "15m",
         "window_label": "۱ تا ۳ ساعت (1h - 3h)",
-        "sl_pct": 0.035,       # 3.5% حد ضرر
-        "tp1_pct": 0.075,      # 7.5% تارگت اول
-        "tp2_pct": 0.120,      # 12.0% تارگت دوم
-        "tp3_pct": 0.180,      # 18.0% تارگت سوم
+        "sl_pct": 0.035,
+        "tp1_pct": 0.075,
+        "tp2_pct": 0.120,
+        "tp3_pct": 0.180,
         "max_tp1_mins": 180,
         "risk_text": "🟠 HIGH MOMENTUM (موج تثبیتی)"
     }
@@ -47,23 +46,20 @@ TRADES_STATE_FILE = "active_trades.json"
 OFFSET_FILE = "telegram_offset.json"
 
 BASE_WATCHLIST = [
-    # Gold & Commodities (VIP Pinned)
-    "PAXG/USDT", "XAU/USDT",
-    # High-Beta Layer 1 & Layer 2
-    "SOL/USDT", "SUI/USDT", "APT/USDT", "SEI/USDT", "INJ/USDT", "TIA/USDT",
-    "NEAR/USDT", "AVAX/USDT", "FTM/USDT", "KAS/USDT", "ARB/USDT", "OP/USDT",
-    "STRK/USDT", "IMX/USDT", "MANTA/USDT", "METIS/USDT",
-    # DeFi & High Volatility
-    "ENA/USDT", "PENDLE/USDT", "RUNE/USDT", "AAVE/USDT", "UNI/USDT",
-    "LINK/USDT", "LDO/USDT", "CRV/USDT", "DYDX/USDT", "SNX/USDT",
-    # AI & Narratives
-    "FET/USDT", "RENDER/USDT", "TAO/USDT", "WLD/USDT", "ARKM/USDT", "GRT/USDT",
-    # Memes
-    "DOGE/USDT", "PEPE/USDT", "WIF/USDT", "FLOKI/USDT", "BONK/USDT",
-    "BOME/USDT", "MEME/USDT", "SHIB/USDT",
-    # Majors & Legacy
-    "BTC/USDT", "ETH/USDT", "BNB/USDT", "XRP/USDT", "LTC/USDT"
+    # Tier 1: بیشترین تکرار پامپ و دامپ ≥5% در 30 دقیقه (60d)
+    "STRK/USDT", "MEME/USDT", "TIA/USDT", "PEPE/USDT", "MANTA/USDT",
+    "METIS/USDT", "NEAR/USDT", "OP/USDT", "ENA/USDT", "RUNE/USDT",
+    "INJ/USDT", "ARKM/USDT", "IMX/USDT", "WLD/USDT",
+    # Tier 2: تکرار متوسط و نوسان قابل‌توجه
+    "APT/USDT", "UNI/USDT", "LDO/USDT", "DYDX/USDT", "ARB/USDT",
+    "CRV/USDT", "SNX/USDT", "FLOKI/USDT", "BOME/USDT", "AVAX/USDT",
+    "WIF/USDT", "BONK/USDT", "PENDLE/USDT", "FET/USDT", "TAO/USDT",
+    "GRT/USDT", "SUI/USDT", "SEI/USDT", "RENDER/USDT",
+    # Tier 3: همراه با طلا و نمادهای بزرگ
+    "PAXG/USDT", "XAU/USDT", "ETH/USDT", "SOL/USDT", "DOGE/USDT",
+    "SHIB/USDT", "BNB/USDT", "XRP/USDT", "LTC/USDT", "BTC/USDT"
 ]
+
 
 def format_dynamic_price(val: float) -> str:
     if val is None or math.isnan(val):
@@ -80,18 +76,23 @@ def format_dynamic_price(val: float) -> str:
     else:
         return f"{val:,.9f}".rstrip('0').rstrip('.')
 
+
 def get_tehran_datetime() -> datetime:
     tehran_tz = timezone(timedelta(hours=3, minutes=30))
     return datetime.now(tehran_tz)
 
+
 def get_tehran_time_str() -> str:
     return get_tehran_datetime().strftime("%H:%M:%S | %Y/%m/%d")
+
 
 def get_tehran_date_str() -> str:
     return get_tehran_datetime().strftime("%Y-%m-%d")
 
+
 def get_current_shift_id(hour: int) -> int:
     return (hour // 8) + 1
+
 
 def send_telegram(message: str) -> bool:
     if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
@@ -103,16 +104,21 @@ def send_telegram(message: str) -> bool:
         res = requests.post(url, json=payload, timeout=10)
         data = res.json()
         if not data.get("ok"):
-            plain = message.replace("<b>", "").replace("</b>", "").replace("<i>", "").replace("</i>", "").replace("<code>", "").replace("</code>", "")
+            plain = (
+                message.replace("<b>", "")
+                .replace("</b>", "")
+                .replace("<i>", "")
+                .replace("</i>", "")
+                .replace("<code>", "")
+                .replace("</code>", "")
+            )
             requests.post(url, json={"chat_id": TELEGRAM_CHAT_ID, "text": plain}, timeout=10)
         return True
     except Exception as e:
         print(f"[TELEGRAM EXCEPTION]: {e}")
         return False
 
-# =====================================================================
-# ماژول مدیریت سهمیه شیفتی (۳ شیفت ۸ ساعته × ۵ سیگنال = ۱۵ سیگنال)
-# =====================================================================
+
 class ShiftQuotaManager:
     @staticmethod
     def get_status() -> dict:
@@ -166,9 +172,7 @@ class ShiftQuotaManager:
         except Exception as e:
             print(f"[TRACKER ERROR]: {e}")
 
-# =====================================================================
-# ماژول دستورات تلگرام (/gold, /trades, /status)
-# =====================================================================
+
 class TelegramCommandHandler:
     @staticmethod
     def load_offset():
@@ -259,9 +263,7 @@ class TelegramCommandHandler:
         else:
             send_telegram("❌ خطا در اتصال به منابع دیتای طلا.")
 
-# =====================================================================
-# ماژول رهگیری معاملات باز (پشتیبانی از LONG و SHORT)
-# =====================================================================
+
 class TradeLifecycleAgent:
     @staticmethod
     def load_trades():
@@ -394,9 +396,7 @@ class TradeLifecycleAgent:
 
         cls.save_trades(remaining)
 
-# =====================================================================
-# موتور تحلیل تکنیکال دوگانه (پامپ LONG + دامپ SHORT در 5m و 15m)
-# =====================================================================
+
 class TechnicalAgent:
     def __init__(self):
         self.exchanges = self._init_exchanges()
@@ -404,19 +404,22 @@ class TechnicalAgent:
     def _init_exchanges(self):
         pools = []
         try:
-            b = ccxt.binance({'enableRateLimit': True, 'urls': {'api': {'public': 'https://data-api.binance.vision/api/v3'}}})
+            b = ccxt.binance({
+                "enableRateLimit": True,
+                "urls": {"api": {"public": "https://data-api.binance.vision/api/v3"}}
+            })
             b.load_markets()
             pools.append(("Binance", b))
         except Exception:
             pass
         try:
-            by = ccxt.bybit({'enableRateLimit': True, 'urls': {'api': {'public': 'https://api.bytick.com'}}})
+            by = ccxt.bybit({"enableRateLimit": True, "urls": {"api": {"public": "https://api.bytick.com"}}})
             by.load_markets()
             pools.append(("Bybit", by))
         except Exception:
             pass
         try:
-            ok = ccxt.okx({'enableRateLimit': True})
+            ok = ccxt.okx({"enableRateLimit": True})
             ok.load_markets()
             pools.append(("OKX", ok))
         except Exception:
@@ -481,12 +484,12 @@ class TechnicalAgent:
         up_pct = ((latest['close'] - latest['open']) / latest['open']) * 100 if latest['open'] > 0 else 0.0
         up_body = (latest['close'] - latest['open']) / candle_range if candle_range > 0 else 0.0
         up_breakout = bool(pd.notna(latest['prev_15_high']) and latest['close'] > latest['prev_15_high'])
-        up_cont = live_candle['close'] >= latest['close'] * 0.998
+        up_cont = live_candle['close'] >= latest['close'] * 0.996
 
         down_pct = ((latest['open'] - latest['close']) / latest['open']) * 100 if latest['open'] > 0 else 0.0
         down_body = (latest['open'] - latest['close']) / candle_range if candle_range > 0 else 0.0
         down_breakdown = bool(pd.notna(latest['prev_15_low']) and latest['close'] < latest['prev_15_low'])
-        down_cont = live_candle['close'] <= latest['close'] * 1.002
+        down_cont = live_candle['close'] <= latest['close'] * 1.004
 
         rsi_val = float(latest['rsi']) if pd.notna(latest['rsi']) else 50.0
 
@@ -504,9 +507,7 @@ class TechnicalAgent:
             'down_cont': bool(down_cont)
         }
 
-# =====================================================================
-# ماژول رصد موقعیت نهنگ‌ها
-# =====================================================================
+
 class WhaleAgent:
     @staticmethod
     def inspect(symbol: str, period: str = "5m") -> dict:
@@ -515,18 +516,22 @@ class WhaleAgent:
             clean = "PAXGUSDT"
         metrics = {"top_ratio": 1.0, "whale_bias": "NEUTRAL"}
         try:
-            rr = requests.get(f"https://fapi.binance.com/futures/data/topLongShortAccountRatio?symbol={clean}&period={period}&limit=1", timeout=3).json()
+            rr = requests.get(
+                f"https://fapi.binance.com/futures/data/topLongShortAccountRatio?symbol={clean}&period={period}&limit=1",
+                timeout=3
+            ).json()
             if isinstance(rr, list) and len(rr) > 0:
                 ratio = float(rr[0].get("longShortRatio", 1.0))
                 metrics["top_ratio"] = round(ratio, 2)
-                metrics["whale_bias"] = "WHALES LONG 🐋🟢" if ratio > 1.12 else ("WHALES SHORT 🐋🔴" if ratio < 0.88 else "BALANCED")
+                metrics["whale_bias"] = (
+                    "WHALES LONG 🐋🟢" if ratio > 1.12
+                    else ("WHALES SHORT 🐋🔴" if ratio < 0.88 else "BALANCED")
+                )
         except Exception:
             pass
         return metrics
 
-# =====================================================================
-# ماژول هوش مصنوعی ارزیاب پامپ و دامپ
-# =====================================================================
+
 class MacroAIOfficerAgent:
     def review_setup(self, payload: dict) -> dict:
         prof = MOVE_PROFILES[payload['mode']]
@@ -555,7 +560,12 @@ class MacroAIOfficerAgent:
             try:
                 url = "https://api.groq.com/openai/v1/chat/completions"
                 headers = {"Authorization": f"Bearer {GROQ_API_KEY}"}
-                res = requests.post(url, headers=headers, json={"model": "llama-3.1-8b-instant", "messages": [{"role": "user", "content": prompt}], "max_tokens": 80}, timeout=6).json()
+                res = requests.post(
+                    url,
+                    headers=headers,
+                    json={"model": "llama-3.1-8b-instant", "messages": [{"role": "user", "content": prompt}], "max_tokens": 80},
+                    timeout=6
+                ).json()
                 analysis = res['choices'][0]['message']['content'].strip()
             except Exception:
                 pass
@@ -567,9 +577,7 @@ class MacroAIOfficerAgent:
         thesis = analysis.replace("VERDICT: CONFIRMED", "").replace("VERDICT: REJECTED", "").strip()
         return {"approved": approved, "engine": engine, "thesis": thesis}
 
-# =====================================================================
-# ماژول صدور کارت سیگنال (با برچسب دقیق سیگنال فوق سریع / سیگنال سریع و پامپ/دامپ)
-# =====================================================================
+
 class DispatchAgent:
     @staticmethod
     def send(data: dict, shift_num: int, shift_count: int, total_count: int):
@@ -642,9 +650,7 @@ class DispatchAgent:
 
         send_telegram(msg)
 
-# =====================================================================
-# هسته هماهنگ‌کننده اسکنر دوگانه (پامپ + دامپ | فوق سریع + سریع)
-# =====================================================================
+
 def run_system():
     print(f"=== [PUMP & DUMP DUAL-SPEED SCANNER: {get_tehran_time_str()} (Tehran)] ===")
 
@@ -669,7 +675,7 @@ def run_system():
         if symbol in dispatched_in_this_shift:
             continue
 
-        # ۱. بررسی مدل فوق سریع (5m - هدف تاچ زیر 30 دقیقه) برای پامپ و دامپ
+        # ۱. بررسی مدل فوق سریع (5m - هدف تاچ زیر 30 دقیقه) بر اساس الگوی 60 روزه
         try:
             ohlcv_5m, active_ex, source_name = tech_agent.fetch_candle_data(symbol, timeframe='5m')
             if ohlcv_5m:
@@ -678,18 +684,18 @@ def run_system():
                 whale = WhaleAgent.inspect(symbol, period="5m")
 
                 if (
-                    m5['vol_ratio'] >= 3.2
-                    and 1.2 <= m5['up_pct'] <= 4.2
-                    and m5['up_body'] >= 0.65
-                    and 55 <= m5['rsi'] <= 76
+                    m5['vol_ratio'] >= 1.5
+                    and 0.8 <= m5['up_pct'] <= 4.5
+                    and m5['up_body'] >= 0.55
+                    and 48 <= m5['rsi'] <= 78
                     and m5['up_cont']
-                    and (m5['up_breakout'] or imbalance >= 0.12)
+                    and (m5['up_breakout'] or imbalance >= 0.08)
                 ):
                     score = (
-                        80
-                        + (10 if m5['vol_ratio'] >= 4.5 else (6 if m5['vol_ratio'] >= 3.5 else 0))
-                        + (6 if m5['up_breakout'] else 0)
-                        + (6 if imbalance >= 0.18 else 0)
+                        78
+                        + (10 if m5['vol_ratio'] >= 3.0 else (6 if m5['vol_ratio'] >= 2.0 else 0))
+                        + (7 if m5['up_breakout'] else 0)
+                        + (5 if imbalance >= 0.12 else 0)
                     )
                     candidates.append({
                         'mode': 'ULTRA_FAST', 'direction': 'LONG', 'source': source_name,
@@ -701,18 +707,18 @@ def run_system():
                     continue
 
                 if (
-                    m5['vol_ratio'] >= 3.2
-                    and 1.2 <= m5['down_pct'] <= 4.2
-                    and m5['down_body'] >= 0.65
-                    and 24 <= m5['rsi'] <= 45
+                    m5['vol_ratio'] >= 1.5
+                    and 0.8 <= m5['down_pct'] <= 4.5
+                    and m5['down_body'] >= 0.55
+                    and 22 <= m5['rsi'] <= 52
                     and m5['down_cont']
-                    and (m5['down_breakdown'] or imbalance <= -0.12)
+                    and (m5['down_breakdown'] or imbalance <= -0.08)
                 ):
                     score = (
-                        80
-                        + (10 if m5['vol_ratio'] >= 4.5 else (6 if m5['vol_ratio'] >= 3.5 else 0))
-                        + (6 if m5['down_breakdown'] else 0)
-                        + (6 if imbalance <= -0.18 else 0)
+                        78
+                        + (10 if m5['vol_ratio'] >= 3.0 else (6 if m5['vol_ratio'] >= 2.0 else 0))
+                        + (7 if m5['down_breakdown'] else 0)
+                        + (5 if imbalance <= -0.12 else 0)
                     )
                     candidates.append({
                         'mode': 'ULTRA_FAST', 'direction': 'SHORT', 'source': source_name,
@@ -725,7 +731,7 @@ def run_system():
         except Exception as e:
             print(f"[5M SCAN ERROR {symbol}]: {e}")
 
-        # ۲. بررسی مدل سریع (15m - موج 1 تا 3 ساعته) برای پامپ و دامپ
+        # ۲. بررسی مدل سریع (15m - موج 1 تا 3 ساعته)
         try:
             ohlcv_15m, active_ex15, source_name15 = tech_agent.fetch_candle_data(symbol, timeframe='15m')
             if ohlcv_15m:
@@ -734,18 +740,18 @@ def run_system():
                 whale15 = WhaleAgent.inspect(symbol, period="15m")
 
                 if (
-                    m15['vol_ratio'] >= 2.4
-                    and 1.5 <= m15['up_pct'] <= 5.0
-                    and m15['up_body'] >= 0.60
-                    and 52 <= m15['rsi'] <= 75
+                    m15['vol_ratio'] >= 1.35
+                    and 1.0 <= m15['up_pct'] <= 5.5
+                    and m15['up_body'] >= 0.55
+                    and 48 <= m15['rsi'] <= 76
                     and m15['up_cont']
-                    and (m15['up_breakout'] or imbalance15 >= 0.10)
+                    and (m15['up_breakout'] or imbalance15 >= 0.08)
                 ):
                     score = (
-                        76
-                        + (10 if m15['vol_ratio'] >= 3.5 else 0)
+                        75
+                        + (10 if m15['vol_ratio'] >= 2.5 else 0)
                         + (7 if m15['up_breakout'] else 0)
-                        + (6 if imbalance15 >= 0.15 else 0)
+                        + (5 if imbalance15 >= 0.12 else 0)
                     )
                     candidates.append({
                         'mode': 'FAST', 'direction': 'LONG', 'source': source_name15,
@@ -757,18 +763,18 @@ def run_system():
                     continue
 
                 if (
-                    m15['vol_ratio'] >= 2.4
-                    and 1.5 <= m15['down_pct'] <= 5.0
-                    and m15['down_body'] >= 0.60
-                    and 25 <= m15['rsi'] <= 48
+                    m15['vol_ratio'] >= 1.35
+                    and 1.0 <= m15['down_pct'] <= 5.5
+                    and m15['down_body'] >= 0.55
+                    and 24 <= m15['rsi'] <= 52
                     and m15['down_cont']
-                    and (m15['down_breakdown'] or imbalance15 <= -0.10)
+                    and (m15['down_breakdown'] or imbalance15 <= -0.08)
                 ):
                     score = (
-                        76
-                        + (10 if m15['vol_ratio'] >= 3.5 else 0)
+                        75
+                        + (10 if m15['vol_ratio'] >= 2.5 else 0)
                         + (7 if m15['down_breakdown'] else 0)
-                        + (6 if imbalance15 <= -0.15 else 0)
+                        + (5 if imbalance15 <= -0.12 else 0)
                     )
                     candidates.append({
                         'mode': 'FAST', 'direction': 'SHORT', 'source': source_name15,
@@ -802,6 +808,7 @@ def run_system():
             print(f"❌ [AI REJECTED]: {best['symbol']}")
     else:
         print("🔍 [DUAL SCAN COMPLETED]: No fast/ultra-fast pump or dump detected.")
+
 
 if __name__ == "__main__":
     run_system()
