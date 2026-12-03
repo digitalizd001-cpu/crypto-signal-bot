@@ -11,8 +11,8 @@ TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 
-MAX_DAILY_SIGNALS = 15
-SIGNALS_PER_SHIFT = 5
+MAX_DAILY_SIGNALS = 30
+SIGNALS_PER_SHIFT = 10
 
 # نمادهای دارای سابقه اسپایک تک‌کندلی افراطی (هشدار اسلیپیج / شدو برگشتی)
 EXTREME_SPIKE_SYMBOLS = {"GTC/USDT", "RARE/USDT", "PORTAL/USDT", "ACE/USDT"}
@@ -364,7 +364,6 @@ class TradeLifecycleAgent:
                 tp3_pct_val = t.get('tp3_pct', 13.0)
                 sl_pct_val = t.get('sl_pct', 2.5)
 
-                # مرحله ۱: تاچ TP1 -> انتقال به نقطه ورود + شروع تریلینگ اولیه (+1.5% برای LONG / -1.5% برای SHORT)
                 tp1_reached = (high_p >= t['tp1']) if is_long else (low_p <= t['tp1'])
                 if not t.get('tp1_hit', False) and tp1_reached:
                     t['tp1_hit'] = True
@@ -381,7 +380,6 @@ class TradeLifecycleAgent:
                         f"📈 تریلینگ فعال شد: استاپ به <code>{format_dynamic_price(t['sl'])}</code> منتقل شد (ضدزیان)."
                     )
 
-                # مرحله ۲: تاچ TP2 -> تریلینگ پله‌ای به نزدیکی TP1 (+5.0% برای LONG / -5.0% برای SHORT)
                 tp2_reached = (high_p >= t['tp2']) if is_long else (low_p <= t['tp2'])
                 if t.get('tp1_hit', False) and not t.get('tp2_hit', False) and tp2_reached:
                     t['tp2_hit'] = True
@@ -394,7 +392,6 @@ class TradeLifecycleAgent:
                         f"🔒 قفل سود تریلینگ: استاپ به <code>{format_dynamic_price(t['sl'])}</code> کشیده شد."
                     )
 
-                # مرحله ۳: تاچ TP3
                 tp3_reached = (high_p >= t['tp3']) if is_long else (low_p <= t['tp3'])
                 if tp3_reached:
                     send_telegram(
@@ -406,7 +403,6 @@ class TradeLifecycleAgent:
                     )
                     closed = True
 
-                # بررسی فعال شدن حد ضرر یا تریلینگ استاپ
                 sl_reached = (low_p <= t['sl']) if is_long else (high_p >= t['sl'])
                 if sl_reached and not closed:
                     if t.get('tp2_hit', False):
