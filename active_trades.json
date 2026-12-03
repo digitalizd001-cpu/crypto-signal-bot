@@ -1,24 +1,4 @@
 {
-  "STRK/USDT": {
-    "mode": "ULTRA_FAST",
-    "direction": "SHORT",
-    "fa_speed": "\u0633\u06cc\u06af\u0646\u0627\u0644 \u0641\u0648\u0642 \u0633\u0631\u06cc\u0639",
-    "entry": 0.0304,
-    "sl": 0.031159999999999997,
-    "tp1": 0.028728,
-    "tp2": 0.027816,
-    "tp3": 0.026448,
-    "tp1_pct": 5.5,
-    "tp3_pct": 13.0,
-    "sl_pct": 2.5,
-    "max_tp1_mins": 30,
-    "leverage": 5,
-    "tp1_hit": false,
-    "risk_free": false,
-    "timeout_warned": true,
-    "opened_ts": 1795187810.525055,
-    "opened_at": "18:46:50 | 2026/11/20"
-  },
   "ETH/USDT": {
     "mode": "FAST",
     "direction": "SHORT",
@@ -194,5 +174,29 @@
     "timeout_warned": false,
     "opened_ts": 1796292141.050999,
     "opened_at": "13:32:21 | 2026/12/03"
+  },
+  "BLUR/USDT": {
+    "mode": "FAST",
+    "direction": "SHORT",
+    "fa_speed": "\u0633\u06cc\u06af\u0646\u0627\u0644 \u0633\u0631\u06cc\u0639",
+    "speed_grade": "GRADE A (FAST)",
+    "entry": 0.003784,
+    "sl": 0.003916439999999999,
+    "tp1": 0.0035002,
+    "tp2": 0.00332992,
+    "tp3": 0.00310288,
+    "tp1_pct": 7.5,
+    "tp2_pct": 12.0,
+    "tp3_pct": 18.0,
+    "sl_pct": 3.5000000000000004,
+    "max_tp1_mins": 180,
+    "leverage": 5,
+    "tp1_hit": false,
+    "tp2_hit": false,
+    "risk_free": false,
+    "trailing_active": false,
+    "timeout_warned": false,
+    "opened_ts": 1796293923.202432,
+    "opened_at": "14:02:03 | 2026/12/03"
   }
 }
