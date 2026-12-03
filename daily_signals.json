@@ -1,6 +1,6 @@
 {
   "date": "2026-12-03",
-  "total_dispatched": 22,
+  "total_dispatched": 23,
   "shifts": {
     "1": {
       "count": 5,
@@ -28,7 +28,7 @@
       ]
     },
     "3": {
-      "count": 7,
+      "count": 8,
       "symbols": [
         "STRK/USDT",
         "SOPH/USDT",
@@ -36,7 +36,8 @@
         "INJ/USDT",
         "1000CHEEMS/USDT",
         "1000PEPE/USDT",
-        "PORTAL/USDT"
+        "PORTAL/USDT",
+        "PUMP/USDT"
       ]
     }
   }
