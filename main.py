@@ -14,9 +14,13 @@ GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 MAX_DAILY_SIGNALS = 15
 SIGNALS_PER_SHIFT = 5
 
+# نمادهای دارای سابقه اسپایک تک‌کندلی افراطی (هشدار اسلیپیج / شدو برگشتی)
+EXTREME_SPIKE_SYMBOLS = {"GTC/USDT", "RARE/USDT", "PORTAL/USDT", "ACE/USDT"}
+
 MOVE_PROFILES = {
     "ULTRA_FAST": {
         "fa_speed": "سیگنال فوق سریع",
+        "speed_grade": "GRADE S+ (ULTRA)",
         "en_tag": "ULTRA-FAST (≤ 30m)",
         "timeframe": "5m",
         "window_label": "حداکثر ۳۰ دقیقه (≤ 30 Min)",
@@ -29,6 +33,7 @@ MOVE_PROFILES = {
     },
     "FAST": {
         "fa_speed": "سیگنال سریع",
+        "speed_grade": "GRADE A (FAST)",
         "en_tag": "FAST (1h - 3h)",
         "timeframe": "15m",
         "window_label": "۱ تا ۳ ساعت (1h - 3h)",
@@ -46,18 +51,19 @@ TRADES_STATE_FILE = "active_trades.json"
 OFFSET_FILE = "telegram_offset.json"
 
 BASE_WATCHLIST = [
-    # Tier 1: بیشترین تکرار پامپ و دامپ ≥5% در 30 دقیقه (60d)
-    "STRK/USDT", "MEME/USDT", "TIA/USDT", "PEPE/USDT", "MANTA/USDT",
+    # Tier 1: بیشترین تکرار پامپ و دامپ ≥5% در 30 دقیقه + نمادهای اسپایک افراطی با هشدار
+    "INIT/USDT", "SOPH/USDT", "GTC/USDT", "MMT/USDT", "BLUR/USDT",
+    "HUMA/USDT", "RARE/USDT", "AMP/USDT", "PROM/USDT", "ACE/USDT",
+    "EUL/USDT", "HAEDAL/USDT", "BARD/USDT", "PORTAL/USDT", "STRK/USDT",
+    "MEME/USDT", "TIA/USDT", "PEPE/USDT", "MANTA/USDT",
+    # Tier 2: نمادهای پرنوسان مکمل
+    "DODO/USDT", "BEAMX/USDT", "VANA/USDT", "YB/USDT", "ANIME/USDT",
+    "NIL/USDT", "WLFI/USDT", "AT/USDT", "ROBO/USDT", "MUBARAK/USDT",
     "METIS/USDT", "NEAR/USDT", "OP/USDT", "ENA/USDT", "RUNE/USDT",
-    "INJ/USDT", "ARKM/USDT", "IMX/USDT", "WLD/USDT",
-    # Tier 2: تکرار متوسط و نوسان قابل‌توجه
-    "APT/USDT", "UNI/USDT", "LDO/USDT", "DYDX/USDT", "ARB/USDT",
-    "CRV/USDT", "SNX/USDT", "FLOKI/USDT", "BOME/USDT", "AVAX/USDT",
-    "WIF/USDT", "BONK/USDT", "PENDLE/USDT", "FET/USDT", "TAO/USDT",
-    "GRT/USDT", "SUI/USDT", "SEI/USDT", "RENDER/USDT",
-    # Tier 3: همراه با طلا و نمادهای بزرگ
+    "INJ/USDT", "ARKM/USDT", "WLD/USDT", "ZRO/USDT", "PUMP/USDT",
+    # Tier 3: طلا و نمادهای بزرگ
     "PAXG/USDT", "XAU/USDT", "ETH/USDT", "SOL/USDT", "DOGE/USDT",
-    "SHIB/USDT", "BNB/USDT", "XRP/USDT", "LTC/USDT", "BTC/USDT"
+    "BTC/USDT"
 ]
 
 
@@ -222,7 +228,7 @@ class TelegramCommandHandler:
                         f"━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
                         f"⏰ شیفت کنونی: <b>شیفت {shift_id} ({s_count} از {SIGNALS_PER_SHIFT})</b>\n"
                         f"🎯 کل سیگنال‌های امروز: <b>{t_count} از {MAX_DAILY_SIGNALS}</b>\n"
-                        f"🔄 جهت‌ها: <b>پامپ (LONG) + دامپ (SHORT)</b>\n"
+                        f"🔄 جهت‌ها: <b>🟢 پامپ (LONG) + 🔴 دامپ (SHORT)</b>\n"
                         f"⏱ زمان تهران: <code>{get_tehran_time_str()}</code>"
                     )
                 elif text == "/trades":
@@ -233,7 +239,13 @@ class TelegramCommandHandler:
                         resp = "📋 <b>ACTIVE PUMP & DUMP TRADES</b>\n━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
                         for s, t in trades.items():
                             p_str = format_dynamic_price(t['entry'])
-                            resp += f"• <b>{s}</b> ({t['direction']}) [{t['fa_speed']}] | ورود: <code>{p_str}</code> | ریسک‌فری: <b>{t['risk_free']}</b>\n"
+                            sl_str = format_dynamic_price(t['sl'])
+                            d_badge = "🟢 LONG" if t['direction'] == "LONG" else "🔴 SHORT"
+                            resp += (
+                                f"• {d_badge} <b>{s}</b> [{t.get('speed_grade', t['fa_speed'])}] | "
+                                f"ورود: <code>{p_str}</code> | تریلینگ SL: <code>{sl_str}</code> | "
+                                f"ریسک‌فری: <b>{t['risk_free']}</b>\n"
+                            )
                         send_telegram(resp)
         except Exception as e:
             print(f"[COMMAND ERROR] {e}")
@@ -264,6 +276,9 @@ class TelegramCommandHandler:
             send_telegram("❌ خطا در اتصال به منابع دیتای طلا.")
 
 
+# =====================================================================
+# رهگیری معاملات با متد تریلینگ استاپ ضدزیان (Trailing Anti-Loss)
+# =====================================================================
 class TradeLifecycleAgent:
     @staticmethod
     def load_trades():
@@ -295,18 +310,22 @@ class TradeLifecycleAgent:
             'mode': setup['mode'],
             'direction': setup['direction'],
             'fa_speed': prof['fa_speed'],
+            'speed_grade': prof['speed_grade'],
             'entry': setup['price'],
             'sl': setup['sl'],
             'tp1': setup['tp1'],
             'tp2': setup['tp2'],
             'tp3': setup['tp3'],
             'tp1_pct': prof['tp1_pct'] * 100,
+            'tp2_pct': prof['tp2_pct'] * 100,
             'tp3_pct': prof['tp3_pct'] * 100,
             'sl_pct': prof['sl_pct'] * 100,
             'max_tp1_mins': prof['max_tp1_mins'],
             'leverage': setup['leverage'],
             'tp1_hit': False,
+            'tp2_hit': False,
             'risk_free': False,
+            'trailing_active': False,
             'timeout_warned': False,
             'opened_ts': get_tehran_datetime().timestamp(),
             'opened_at': get_tehran_time_str()
@@ -338,40 +357,68 @@ class TradeLifecycleAgent:
 
                 is_long = t.get('direction', 'LONG') == 'LONG'
                 elapsed_minutes = (now_ts - t.get('opened_ts', now_ts)) / 60.0
-                tag = f"[{t.get('fa_speed', 'سیگنال')} | {'پامپ LONG' if is_long else 'دامپ SHORT'}]"
+                dir_color = "🟢" if is_long else "🔴"
+                tag = f"[{dir_color} {t.get('direction', 'LONG')} | {t.get('speed_grade', t.get('fa_speed', 'سیگنال'))}]"
                 tp1_pct_val = t.get('tp1_pct', 5.5)
+                tp2_pct_val = t.get('tp2_pct', 8.5)
                 tp3_pct_val = t.get('tp3_pct', 13.0)
                 sl_pct_val = t.get('sl_pct', 2.5)
 
+                # مرحله ۱: تاچ TP1 -> انتقال به نقطه ورود + شروع تریلینگ اولیه (+1.5% برای LONG / -1.5% برای SHORT)
                 tp1_reached = (high_p >= t['tp1']) if is_long else (low_p <= t['tp1'])
-                if not t['tp1_hit'] and tp1_reached:
+                if not t.get('tp1_hit', False) and tp1_reached:
                     t['tp1_hit'] = True
                     t['risk_free'] = True
-                    t['sl'] = t['entry'] * (1.002 if is_long else 0.998)
+                    t['trailing_active'] = True
+                    trail_tp1 = t['entry'] * (1.015 if is_long else 0.985)
+                    t['sl'] = max(t['sl'], trail_tp1) if is_long else min(t['sl'], trail_tp1)
                     send_telegram(
                         f"🎯 <b>تارگت اول (+{tp1_pct_val:.1f}%) تاچ شد!</b> {tag}\n"
                         f"━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
                         f"🌐 #{symbol.replace('/', '_')}\n"
                         f"⏱️ زمان تحقق: <b>{int(elapsed_minutes)} دقیقه</b>\n"
                         f"✅ لمس قیمت: <code>{format_dynamic_price(t['tp1'])}</code>\n"
-                        f"🛡️ استاپ به نقطه ورود منتقل و معامله ریسک‌فری شد."
+                        f"📈 تریلینگ فعال شد: استاپ به <code>{format_dynamic_price(t['sl'])}</code> منتقل شد (ضدزیان)."
                     )
 
+                # مرحله ۲: تاچ TP2 -> تریلینگ پله‌ای به نزدیکی TP1 (+5.0% برای LONG / -5.0% برای SHORT)
+                tp2_reached = (high_p >= t['tp2']) if is_long else (low_p <= t['tp2'])
+                if t.get('tp1_hit', False) and not t.get('tp2_hit', False) and tp2_reached:
+                    t['tp2_hit'] = True
+                    trail_tp2 = t['entry'] * (1.050 if is_long else 0.950)
+                    t['sl'] = max(t['sl'], trail_tp2) if is_long else min(t['sl'], trail_tp2)
+                    send_telegram(
+                        f"🚀 <b>تارگت دوم (+{tp2_pct_val:.1f}%) تاچ شد!</b> {tag}\n"
+                        f"━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
+                        f"🌐 #{symbol.replace('/', '_')}\n"
+                        f"🔒 قفل سود تریلینگ: استاپ به <code>{format_dynamic_price(t['sl'])}</code> کشیده شد."
+                    )
+
+                # مرحله ۳: تاچ TP3
                 tp3_reached = (high_p >= t['tp3']) if is_long else (low_p <= t['tp3'])
                 if tp3_reached:
                     send_telegram(
                         f"🏆 <b>تارگت نهایی (+{tp3_pct_val:.1f}%) تکمیل شد!</b> {tag}\n"
                         f"━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
                         f"🌐 #{symbol.replace('/', '_')}\n"
-                        f"💰 معامله با حداکثر سود بسته شد.\n"
+                        f"💰 معامله با تریلینگ موفق و حداکثر سود بسته شد.\n"
                         f"⏱️ <i>زمان تهران: {now_tehran}</i>"
                     )
                     closed = True
 
+                # بررسی فعال شدن حد ضرر یا تریلینگ استاپ
                 sl_reached = (low_p <= t['sl']) if is_long else (high_p >= t['sl'])
                 if sl_reached and not closed:
-                    if t['risk_free']:
-                        send_telegram(f"🛡️ <b>خروج ریسک‌فری:</b> #{symbol.replace('/', '_')} {tag} بدون ضرر در نقطه ورود بسته شد.")
+                    if t.get('tp2_hit', False):
+                        send_telegram(
+                            f"🔒 <b>بسته شدن با تریلینگ پله‌ای (TP2):</b> #{symbol.replace('/', '_')} {tag}\n"
+                            f"خروج در <code>{format_dynamic_price(t['sl'])}</code> با سود قفل‌شده."
+                        )
+                    elif t.get('risk_free', False):
+                        send_telegram(
+                            f"🛡️ <b>بسته شدن با تریلینگ ضدزیان:</b> #{symbol.replace('/', '_')} {tag}\n"
+                            f"خروج در <code>{format_dynamic_price(t['sl'])}</code> بدون زیان."
+                        )
                     else:
                         send_telegram(
                             f"🛑 <b>حد ضرر فعال شد (-{sl_pct_val:.1f}%)</b> {tag}\n"
@@ -381,11 +428,11 @@ class TradeLifecycleAgent:
                     closed = True
 
                 max_mins = t.get('max_tp1_mins', 30)
-                if not closed and not t['tp1_hit'] and not t.get('timeout_warned', False) and elapsed_minutes >= max_mins:
+                if not closed and not t.get('tp1_hit', False) and not t.get('timeout_warned', False) and elapsed_minutes >= max_mins:
                     t['timeout_warned'] = True
                     send_telegram(
                         f"⏳ <b>هشدار زمان ({max_mins} دقیقه گذشت):</b> #{symbol.replace('/', '_')} {tag}\n"
-                        f"حرکت طبق زمان‌بندی انتظار به TP1 نرسید؛ استاپ را مدیریت کنید."
+                        f"حرکت طبق زمان‌بندی انتظار به TP1 نرسید؛ استاپ و تریلینگ را مدیریت کنید."
                     )
 
                 if not closed:
@@ -589,6 +636,7 @@ class DispatchAgent:
         if is_long:
             dir_fa = "پامپ (LONG — BUY)"
             dir_emoji = "🟢"
+            color_bar = "🟢🟢🟢🟢🟢"
             sl = price * (1.0 - prof['sl_pct'])
             tp1 = price * (1.0 + prof['tp1_pct'])
             tp2 = price * (1.0 + prof['tp2_pct'])
@@ -596,10 +644,18 @@ class DispatchAgent:
         else:
             dir_fa = "دامپ (SHORT — SELL)"
             dir_emoji = "🔴"
+            color_bar = "🔴🔴🔴🔴🔴"
             sl = price * (1.0 + prof['sl_pct'])
             tp1 = price * (1.0 - prof['tp1_pct'])
             tp2 = price * (1.0 - prof['tp2_pct'])
             tp3 = price * (1.0 - prof['tp3_pct'])
+
+        spike_warning = ""
+        if data['symbol'] in EXTREME_SPIKE_SYMBOLS:
+            spike_warning = (
+                "\n⚠️ <b>هشدار اسپایک تک‌کندلی افراطی:</b> احتمال اسلیپیج، اردربوک سبک و شدوی برگشتی بالاست؛ "
+                "ورود را با احتیاط و همراه با تریلینگ استاپ مدیریت کنید.\n"
+            )
 
         leverage = data['leverage']
         roi1 = (prof['tp1_pct'] * 100) * leverage
@@ -617,21 +673,24 @@ class DispatchAgent:
         tp3_str = format_dynamic_price(tp3)
 
         msg = (
-            f"<b>{prof['fa_speed']}</b> | {dir_emoji} <b>{dir_fa}</b>\n"
-            f"<code>{prof['en_tag']}</code> • <i>[شیفت {shift_num}: {shift_count}/{SIGNALS_PER_SHIFT} | کل: {total_count}/{MAX_DAILY_SIGNALS}]</i>\n"
+            f"{color_bar}\n"
+            f"{dir_emoji} <b>{dir_fa}</b>  |  ⚡ <b>{prof['fa_speed']}</b>\n"
+            f"🏷️ گرید سرعت: <b>{prof['speed_grade']}</b> • <code>{prof['en_tag']}</code>\n"
+            f"<i>[شیفت {shift_num}: {shift_count}/{SIGNALS_PER_SHIFT} | کل: {total_count}/{MAX_DAILY_SIGNALS}]</i>\n"
+            f"{spike_warning}"
             f"━━━━━━━━━━━━━━━━━━\n\n"
             f"🪙 #{symbol_tag}  |  📊 {prof['timeframe']} Vol: <b>{data['vol_ratio']:.1f}x</b>\n"
             f"🏆 Grade: <b>{data['grade']}</b>  |  Score: <b>{data['score']}/100</b>\n"
             f"⏱️ زمان مورد انتظار تا TP1: <b>{prof['window_label']}</b>\n\n"
             f"📍 <b>ENTRY</b>\n"
             f"<code>{entry_str}</code>\n\n"
-            f"🛑 <b>STOP LOSS ({'+' if not is_long else '-'}{prof['sl_pct']*100:.1f}%)</b>\n"
+            f"🛑 <b>STOP LOSS ({'+' if not is_long else '-'}{prof['sl_pct']*100:.1f}%) + تریلینگ ضدزیان</b>\n"
             f"<code>{sl_str}</code>\n\n"
             f"⚠️ <b>RISK:</b> {prof['risk_text']}\n"
             f"⚡️ Suggested leverage: <b>{leverage}x</b>\n\n"
-            f"🎯 <b>TAKE PROFIT</b>\n\n"
-            f"🥇 TP1 ➔ <code>{tp1_str}</code>  (<b>+{prof['tp1_pct']*100:.1f}%</b>) [ریسک‌فری]\n"
-            f"🥈 TP2 ➔ <code>{tp2_str}</code>  (<b>+{prof['tp2_pct']*100:.1f}%</b>)\n"
+            f"🎯 <b>TAKE PROFIT (با تریلینگ پله‌ای)</b>\n\n"
+            f"🥇 TP1 ➔ <code>{tp1_str}</code>  (<b>+{prof['tp1_pct']*100:.1f}%</b>) [تریلینگ + ریسک‌فری]\n"
+            f"🥈 TP2 ➔ <code>{tp2_str}</code>  (<b>+{prof['tp2_pct']*100:.1f}%</b>) [قفل سود تریلینگ]\n"
             f"🥉 TP3 ➔ <code>{tp3_str}</code>  (<b>+{prof['tp3_pct']*100:.1f}%</b>)\n\n"
             f"📊 <b>APPROX. ROI @ {leverage}x</b>\n\n"
             f"TP1 ➔ <b>+{roi1:.1f}%</b>\n"
@@ -675,7 +734,6 @@ def run_system():
         if symbol in dispatched_in_this_shift:
             continue
 
-        # ۱. بررسی مدل فوق سریع (5m - هدف تاچ زیر 30 دقیقه) بر اساس الگوی 60 روزه
         try:
             ohlcv_5m, active_ex, source_name = tech_agent.fetch_candle_data(symbol, timeframe='5m')
             if ohlcv_5m:
@@ -731,7 +789,6 @@ def run_system():
         except Exception as e:
             print(f"[5M SCAN ERROR {symbol}]: {e}")
 
-        # ۲. بررسی مدل سریع (15m - موج 1 تا 3 ساعته)
         try:
             ohlcv_15m, active_ex15, source_name15 = tech_agent.fetch_candle_data(symbol, timeframe='15m')
             if ohlcv_15m:
