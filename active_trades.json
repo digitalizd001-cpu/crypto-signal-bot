@@ -314,5 +314,29 @@
     "timeout_warned": false,
     "opened_ts": 1796096810.964268,
     "opened_at": "07:16:50 | 2026/12/01"
+  },
+  "ZRO/USDT": {
+    "mode": "ULTRA_FAST",
+    "direction": "SHORT",
+    "fa_speed": "\u0633\u06cc\u06af\u0646\u0627\u0644 \u0641\u0648\u0642 \u0633\u0631\u06cc\u0639",
+    "speed_grade": "GRADE S+ (ULTRA)",
+    "entry": 1.0454,
+    "sl": 1.0715350000000001,
+    "tp1": 0.9879030000000001,
+    "tp2": 0.9565410000000001,
+    "tp3": 0.9094980000000001,
+    "tp1_pct": 5.5,
+    "tp2_pct": 8.5,
+    "tp3_pct": 13.0,
+    "sl_pct": 2.5,
+    "max_tp1_mins": 30,
+    "leverage": 5,
+    "tp1_hit": false,
+    "tp2_hit": false,
+    "risk_free": false,
+    "trailing_active": false,
+    "timeout_warned": false,
+    "opened_ts": 1796260603.650427,
+    "opened_at": "04:46:43 | 2026/12/03"
   }
 }

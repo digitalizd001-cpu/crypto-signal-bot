@@ -1,20 +1,20 @@
 {
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "total_dispatched": 1,
   "shifts": {
     "1": {
-      "count": 0,
-      "symbols": []
+      "count": 1,
+      "symbols": [
+        "ZRO/USDT"
+      ]
     },
     "2": {
       "count": 0,
       "symbols": []
     },
     "3": {
-      "count": 1,
-      "symbols": [
-        "BOME/USDT"
-      ]
+      "count": 0,
+      "symbols": []
     }
   }
 }
