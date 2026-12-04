@@ -1,6 +1,6 @@
 {
   "date": "2026-12-04",
-  "total_dispatched": 19,
+  "total_dispatched": 20,
   "shifts": {
     "1": {
       "count": 10,
@@ -18,7 +18,7 @@
       ]
     },
     "2": {
-      "count": 9,
+      "count": 10,
       "symbols": [
         "STRK/USDT",
         "GTC/USDT",
@@ -28,7 +28,8 @@
         "ROBO/USDT",
         "ARKM/USDT",
         "1000CHEEMS/USDT",
-        "1000LUNC/USDT"
+        "1000LUNC/USDT",
+        "EUL/USDT"
       ]
     },
     "3": {
