@@ -1,12 +1,13 @@
 {
   "date": "2026-12-05",
-  "total_dispatched": 2,
+  "total_dispatched": 3,
   "shifts": {
     "1": {
-      "count": 2,
+      "count": 3,
       "symbols": [
         "ROBO/USDT",
-        "NIL/USDT"
+        "NIL/USDT",
+        "PORTAL/USDT"
       ]
     },
     "2": {
