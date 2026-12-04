@@ -250,7 +250,7 @@
     "tp2_hit": false,
     "risk_free": false,
     "trailing_active": false,
-    "timeout_warned": false,
+    "timeout_warned": true,
     "opened_ts": 1796352404.940437,
     "opened_at": "06:16:44 | 2026/12/04"
   },
@@ -277,5 +277,29 @@
     "timeout_warned": false,
     "opened_ts": 1796353350.519305,
     "opened_at": "06:32:30 | 2026/12/04"
+  },
+  "YB/USDT": {
+    "mode": "ULTRA_FAST",
+    "direction": "LONG",
+    "fa_speed": "\u0633\u06cc\u06af\u0646\u0627\u0644 \u0641\u0648\u0642 \u0633\u0631\u06cc\u0639",
+    "speed_grade": "GRADE S+ (ULTRA)",
+    "entry": 0.07072,
+    "sl": 0.068952,
+    "tp1": 0.0746096,
+    "tp2": 0.0767312,
+    "tp3": 0.0799136,
+    "tp1_pct": 5.5,
+    "tp2_pct": 8.5,
+    "tp3_pct": 13.0,
+    "sl_pct": 2.5,
+    "max_tp1_mins": 30,
+    "leverage": 5,
+    "tp1_hit": false,
+    "tp2_hit": false,
+    "risk_free": false,
+    "trailing_active": false,
+    "timeout_warned": false,
+    "opened_ts": 1796355126.681245,
+    "opened_at": "07:02:06 | 2026/12/04"
   }
 }
