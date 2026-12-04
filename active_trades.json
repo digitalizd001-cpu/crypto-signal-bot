@@ -398,29 +398,5 @@
     "timeout_warned": false,
     "opened_ts": 1796417213.477003,
     "opened_at": "00:16:53 | 2026/12/05"
-  },
-  "PORTAL/USDT": {
-    "mode": "FAST",
-    "direction": "SHORT",
-    "fa_speed": "\u0633\u06cc\u06af\u0646\u0627\u0644 \u0633\u0631\u06cc\u0639",
-    "speed_grade": "GRADE A (FAST)",
-    "entry": 0.0103,
-    "sl": 0.0106605,
-    "tp1": 0.009527500000000001,
-    "tp2": 0.009064000000000001,
-    "tp3": 0.008446,
-    "tp1_pct": 7.5,
-    "tp2_pct": 12.0,
-    "tp3_pct": 18.0,
-    "sl_pct": 3.5000000000000004,
-    "max_tp1_mins": 180,
-    "leverage": 5,
-    "tp1_hit": false,
-    "tp2_hit": false,
-    "risk_free": false,
-    "trailing_active": false,
-    "timeout_warned": false,
-    "opened_ts": 1796420810.12865,
-    "opened_at": "01:16:50 | 2026/12/05"
   }
 }
