@@ -1,15 +1,16 @@
 {
   "date": "2026-12-04",
-  "total_dispatched": 5,
+  "total_dispatched": 6,
   "shifts": {
     "1": {
-      "count": 5,
+      "count": 6,
       "symbols": [
         "BTC/USDT",
         "ETH/USDT",
         "MEME/USDT",
         "STRK/USDT",
-        "PUMP/USDT"
+        "PUMP/USDT",
+        "1000CHEEMS/USDT"
       ]
     },
     "2": {
