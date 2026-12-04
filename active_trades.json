@@ -301,29 +301,5 @@
     "timeout_warned": false,
     "opened_ts": 1796375808.330452,
     "opened_at": "12:46:48 | 2026/12/04"
-  },
-  "EUL/USDT": {
-    "mode": "ULTRA_FAST",
-    "direction": "LONG",
-    "fa_speed": "\u0633\u06cc\u06af\u0646\u0627\u0644 \u0641\u0648\u0642 \u0633\u0631\u06cc\u0639",
-    "speed_grade": "GRADE S+ (ULTRA)",
-    "entry": 0.7811,
-    "sl": 0.7615725,
-    "tp1": 0.8240605,
-    "tp2": 0.8474935,
-    "tp3": 0.882643,
-    "tp1_pct": 5.5,
-    "tp2_pct": 8.5,
-    "tp3_pct": 13.0,
-    "sl_pct": 2.5,
-    "max_tp1_mins": 30,
-    "leverage": 5,
-    "tp1_hit": false,
-    "tp2_hit": false,
-    "risk_free": false,
-    "trailing_active": false,
-    "timeout_warned": true,
-    "opened_ts": 1796376721.303481,
-    "opened_at": "13:02:01 | 2026/12/04"
   }
 }
