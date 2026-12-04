@@ -1,6 +1,6 @@
 {
   "date": "2026-12-04",
-  "total_dispatched": 29,
+  "total_dispatched": 30,
   "shifts": {
     "1": {
       "count": 10,
@@ -33,7 +33,7 @@
       ]
     },
     "3": {
-      "count": 9,
+      "count": 10,
       "symbols": [
         "BTC/USDT",
         "ETH/USDT",
@@ -43,7 +43,8 @@
         "YB/USDT",
         "INJ/USDT",
         "WLD/USDT",
-        "ARKM/USDT"
+        "ARKM/USDT",
+        "AT/USDT"
       ]
     }
   }
