@@ -1,6 +1,6 @@
 {
   "date": "2026-12-05",
-  "total_dispatched": 28,
+  "total_dispatched": 29,
   "shifts": {
     "1": {
       "count": 10,
@@ -33,7 +33,7 @@
       ]
     },
     "3": {
-      "count": 8,
+      "count": 9,
       "symbols": [
         "AT/USDT",
         "ETH/USDT",
@@ -42,7 +42,8 @@
         "STRK/USDT",
         "1000CHEEMS/USDT",
         "PORTAL/USDT",
-        "MMT/USDT"
+        "MMT/USDT",
+        "YB/USDT"
       ]
     }
   }
