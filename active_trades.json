@@ -185,16 +185,16 @@
     "opened_ts": 1796452323.716714,
     "opened_at": "10:02:03 | 2026/12/05"
   },
-  "PROM/USDT": {
+  "HAEDAL/USDT": {
     "mode": "FAST",
     "direction": "LONG",
     "fa_speed": "\u0633\u06cc\u06af\u0646\u0627\u0644 \u0633\u0631\u06cc\u0639",
     "speed_grade": "GRADE A (FAST)",
-    "entry": 3.891,
-    "sl": 3.754815,
-    "tp1": 4.182825,
-    "tp2": 4.35792,
-    "tp3": 4.59138,
+    "entry": 0.01276,
+    "sl": 0.0123134,
+    "tp1": 0.013717,
+    "tp2": 0.014291200000000002,
+    "tp3": 0.0150568,
     "tp1_pct": 7.5,
     "tp2_pct": 12.0,
     "tp3_pct": 18.0,
@@ -209,7 +209,7 @@
     "risk_free": false,
     "trailing_active": false,
     "timeout_warned": false,
-    "opened_ts": 1796457748.377418,
-    "opened_at": "11:32:28 | 2026/12/05"
+    "opened_ts": 1796459527.513123,
+    "opened_at": "12:02:07 | 2026/12/05"
   }
 }
