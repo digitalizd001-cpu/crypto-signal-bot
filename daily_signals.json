@@ -1,6 +1,6 @@
 {
   "date": "2026-12-05",
-  "total_dispatched": 15,
+  "total_dispatched": 16,
   "shifts": {
     "1": {
       "count": 10,
@@ -18,13 +18,14 @@
       ]
     },
     "2": {
-      "count": 5,
+      "count": 6,
       "symbols": [
         "ZRO/USDT",
         "MANTA/USDT",
         "PORTAL/USDT",
         "1000SHIB/USDT",
-        "BARD/USDT"
+        "BARD/USDT",
+        "AT/USDT"
       ]
     },
     "3": {
