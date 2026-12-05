@@ -30,6 +30,9 @@ MOVE_PROFILES = {
         "tp1_pct": 0.055,
         "tp2_pct": 0.085,
         "tp3_pct": 0.130,
+        "trail_tp1_pct": 0.015,
+        "trail_tp2_pct": 0.050,
+        "callback_pct": 1.8,
         "max_tp1_mins": 30,
         "risk_text": "🟡 ULTRA VELOCITY (نوسان لحظه‌ای)"
     },
@@ -43,6 +46,9 @@ MOVE_PROFILES = {
         "tp1_pct": 0.075,
         "tp2_pct": 0.120,
         "tp3_pct": 0.180,
+        "trail_tp1_pct": 0.020,
+        "trail_tp2_pct": 0.055,
+        "callback_pct": 2.5,
         "max_tp1_mins": 180,
         "risk_text": "🟠 HIGH MOMENTUM (موج تثبیتی)"
     }
@@ -273,7 +279,7 @@ class TelegramCommandHandler:
                 f"💵 قیمت انس: <code>${format_dynamic_price(metrics['price'])}</code>\n"
                 f"📊 نسبت حجم (5m): <code>{metrics['vol_ratio']:.1f}x</code> | RSI: <code>{metrics['rsi']:.1f}</code>\n"
                 f"📚 عدم تعادل بوک: <code>{imbalance:+.2f}</code>\n"
-                f"🐋 نهنگ‌ها: <b>{whale['top_ratio']}</b> ({whale['whale_bias']})\n\n"
+                f"🐋 نهنگ‌ها: <b>{whale['top_ratio']}</b> ({whale['whale_bias']})\n"
                 f"⏱️ <i>زمان تهران: {get_tehran_time_str()}</i>"
             )
             send_telegram(msg)
@@ -324,6 +330,9 @@ class TradeLifecycleAgent:
             'tp1_pct': prof['tp1_pct'] * 100,
             'tp2_pct': prof['tp2_pct'] * 100,
             'tp3_pct': prof['tp3_pct'] * 100,
+            'trail_tp1_pct': prof['trail_tp1_pct'],
+            'trail_tp2_pct': prof['trail_tp2_pct'],
+            'callback_pct': prof['callback_pct'],
             'sl_pct': prof['sl_pct'] * 100,
             'max_tp1_mins': prof['max_tp1_mins'],
             'leverage': setup['leverage'],
@@ -367,6 +376,8 @@ class TradeLifecycleAgent:
                 tp1_pct_val = t.get('tp1_pct', 5.5)
                 tp2_pct_val = t.get('tp2_pct', 8.5)
                 tp3_pct_val = t.get('tp3_pct', 13.0)
+                trail1_pct = t.get('trail_tp1_pct', 0.015)
+                trail2_pct = t.get('trail_tp2_pct', 0.050)
                 sl_pct_val = t.get('sl_pct', 2.5)
 
                 tp1_reached = (high_p >= t['tp1']) if is_long else (low_p <= t['tp1'])
@@ -374,36 +385,30 @@ class TradeLifecycleAgent:
                     t['tp1_hit'] = True
                     t['risk_free'] = True
                     t['trailing_active'] = True
-                    trail_tp1 = t['entry'] * (1.015 if is_long else 0.985)
+                    trail_tp1 = t['entry'] * ((1.0 + trail1_pct) if is_long else (1.0 - trail1_pct))
                     t['sl'] = max(t['sl'], trail_tp1) if is_long else min(t['sl'], trail_tp1)
                     send_telegram(
                         f"🎯 <b>تارگت اول (+{tp1_pct_val:.1f}%) تاچ شد!</b> {tag}\n"
-                        f"━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
-                        f"🌐 #{symbol.replace('/', '_')} (Bitunix)\n"
-                        f"⏱️ زمان تحقق: <b>{int(elapsed_minutes)} دقیقه</b>\n"
-                        f"✅ لمس قیمت: <code>{format_dynamic_price(t['tp1'])}</code>\n"
-                        f"📈 تریلینگ فعال شد: استاپ به <code>{format_dynamic_price(t['sl'])}</code> منتقل شد (ضدزیان)."
+                        f"🌐 #{symbol.replace('/', '_')} (Bitunix) | زمان: <b>{int(elapsed_minutes)} دقیقه</b>\n"
+                        f"✅ لمس: <code>{format_dynamic_price(t['tp1'])}</code> | تریلینگ SL: <code>{format_dynamic_price(t['sl'])}</code> (<b>+{trail1_pct*100:.1f}%</b>)"
                     )
 
                 tp2_reached = (high_p >= t['tp2']) if is_long else (low_p <= t['tp2'])
                 if t.get('tp1_hit', False) and not t.get('tp2_hit', False) and tp2_reached:
                     t['tp2_hit'] = True
-                    trail_tp2 = t['entry'] * (1.050 if is_long else 0.950)
+                    trail_tp2 = t['entry'] * ((1.0 + trail2_pct) if is_long else (1.0 - trail2_pct))
                     t['sl'] = max(t['sl'], trail_tp2) if is_long else min(t['sl'], trail_tp2)
                     send_telegram(
                         f"🚀 <b>تارگت دوم (+{tp2_pct_val:.1f}%) تاچ شد!</b> {tag}\n"
-                        f"━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
                         f"🌐 #{symbol.replace('/', '_')} (Bitunix)\n"
-                        f"🔒 قفل سود تریلینگ: استاپ به <code>{format_dynamic_price(t['sl'])}</code> کشیده شد."
+                        f"🔒 قفل سود تریلینگ: SL به <code>{format_dynamic_price(t['sl'])}</code> (<b>+{trail2_pct*100:.1f}%</b>) رسید."
                     )
 
                 tp3_reached = (high_p >= t['tp3']) if is_long else (low_p <= t['tp3'])
                 if tp3_reached:
                     send_telegram(
                         f"🏆 <b>تارگت نهایی (+{tp3_pct_val:.1f}%) تکمیل شد!</b> {tag}\n"
-                        f"━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
-                        f"🌐 #{symbol.replace('/', '_')} (Bitunix)\n"
-                        f"💰 معامله با تریلینگ موفق و حداکثر سود بسته شد.\n"
+                        f"🌐 #{symbol.replace('/', '_')} (Bitunix) | سود کامل قفل شد.\n"
                         f"⏱️ <i>زمان تهران: {now_tehran}</i>"
                     )
                     closed = True
@@ -413,17 +418,16 @@ class TradeLifecycleAgent:
                     if t.get('tp2_hit', False):
                         send_telegram(
                             f"🔒 <b>بسته شدن با تریلینگ پله‌ای (TP2):</b> #{symbol.replace('/', '_')} {tag}\n"
-                            f"خروج در <code>{format_dynamic_price(t['sl'])}</code> با سود قفل‌شده."
+                            f"خروج در <code>{format_dynamic_price(t['sl'])}</code> (<b>+{trail2_pct*100:.1f}%</b>)."
                         )
                     elif t.get('risk_free', False):
                         send_telegram(
                             f"🛡️ <b>بسته شدن با تریلینگ ضدزیان:</b> #{symbol.replace('/', '_')} {tag}\n"
-                            f"خروج در <code>{format_dynamic_price(t['sl'])}</code> بدون زیان."
+                            f"خروج در <code>{format_dynamic_price(t['sl'])}</code> (<b>+{trail1_pct*100:.1f}%</b>)."
                         )
                     else:
                         send_telegram(
                             f"🛑 <b>حد ضرر فعال شد (-{sl_pct_val:.1f}%)</b> {tag}\n"
-                            f"━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
                             f"🌐 #{symbol.replace('/', '_')} | خروج: <code>{format_dynamic_price(t['sl'])}</code>"
                         )
                     closed = True
@@ -433,7 +437,7 @@ class TradeLifecycleAgent:
                     t['timeout_warned'] = True
                     send_telegram(
                         f"⏳ <b>هشدار زمان ({max_mins} دقیقه گذشت):</b> #{symbol.replace('/', '_')} {tag}\n"
-                        f"حرکت طبق زمان‌بندی انتظار به TP1 نرسید؛ استاپ و تریلینگ را مدیریت کنید."
+                        f"به TP1 نرسید؛ استاپ و تریلینگ را مدیریت کنید."
                     )
 
                 if not closed:
@@ -705,9 +709,12 @@ class DispatchAgent:
         spike_warning = ""
         if data['symbol'] in EXTREME_SPIKE_SYMBOLS:
             spike_warning = (
-                "\n⚠️ <b>هشدار اسپایک تک‌کندلی افراطی:</b> احتمال اسلیپیج، اردربوک سبک و شدوی برگشتی بالاست؛ "
-                "ورود را با احتیاط و همراه با تریلینگ استاپ مدیریت کنید.\n"
+                "\n⚠️ <b>هشدار اسپایک افراطی:</b> خطر اسلیپیج، اردربوک سبک و شدوی برگشتی بالاست."
             )
+
+        trail1_pct = prof['trail_tp1_pct'] * 100
+        trail2_pct = prof['trail_tp2_pct'] * 100
+        cb_pct = prof['callback_pct']
 
         leverage = data['leverage']
         roi1 = (prof['tp1_pct'] * 100) * leverage
@@ -726,33 +733,25 @@ class DispatchAgent:
 
         msg = (
             f"{color_bar}\n"
-            f"{dir_emoji} <b>{dir_fa}</b>  |  ⚡ <b>{prof['fa_speed']}</b>\n"
-            f"🏷️ گرید سرعت: <b>{prof['speed_grade']}</b> • <code>{prof['en_tag']}</code>\n"
-            f"🏦 منبع چارت: <b>{data.get('source', 'Bitunix Futures')}</b>\n"
-            f"<i>[شیفت {shift_num}: {shift_count}/{SIGNALS_PER_SHIFT} | کل: {total_count}/{MAX_DAILY_SIGNALS}]</i>\n"
-            f"{spike_warning}"
-            f"━━━━━━━━━━━━━━━━━━\n\n"
-            f"🪙 #{symbol_tag}  |  📊 {prof['timeframe']} Vol: <b>{data['vol_ratio']:.1f}x</b>\n"
-            f"🏆 Grade: <b>{data['grade']}</b>  |  Score: <b>{data['score']}/100</b>\n"
-            f"⏱️ زمان مورد انتظار تا TP1: <b>{prof['window_label']}</b>\n\n"
-            f"📍 <b>ENTRY</b>\n"
-            f"<code>{entry_str}</code>\n\n"
-            f"🛑 <b>STOP LOSS ({'+' if not is_long else '-'}{prof['sl_pct']*100:.1f}%) + تریلینگ ضدزیان</b>\n"
-            f"<code>{sl_str}</code>\n\n"
-            f"⚠️ <b>RISK:</b> {prof['risk_text']}\n"
-            f"⚡️ Suggested leverage: <b>{leverage}x</b>\n\n"
-            f"🎯 <b>TAKE PROFIT (با تریلینگ پله‌ای)</b>\n\n"
-            f"🥇 TP1 ➔ <code>{tp1_str}</code>  (<b>+{prof['tp1_pct']*100:.1f}%</b>) [تریلینگ + ریسک‌فری]\n"
-            f"🥈 TP2 ➔ <code>{tp2_str}</code>  (<b>+{prof['tp2_pct']*100:.1f}%</b>) [قفل سود تریلینگ]\n"
-            f"🥉 TP3 ➔ <code>{tp3_str}</code>  (<b>+{prof['tp3_pct']*100:.1f}%</b>)\n\n"
-            f"📊 <b>APPROX. ROI @ {leverage}x</b>\n\n"
-            f"TP1 ➔ <b>+{roi1:.1f}%</b>\n"
-            f"TP2 ➔ <b>+{roi2:.1f}%</b>\n"
-            f"TP3 ➔ <b>+{roi3:.1f}%</b>\n\n"
-            f"⚖️ <b>RISK / REWARD</b>\n"
-            f"TP1 ➔ <b>1:{rr1}</b>  |  TP2 ➔ <b>1:{rr2}</b>  |  TP3 ➔ <b>1:{rr3}</b>\n\n"
-            f"🧠 <i>AI Verification ({data['ai_engine']}): {data['ai_thesis']}</i>\n"
-            f"⏱️ <b>زمان به وقت ایران:</b> <code>{get_tehran_time_str()}</code>"
+            f"{dir_emoji} <b>{dir_fa}</b> | ⚡ <b>{prof['fa_speed']}</b>\n"
+            f"🏷️ <b>{prof['speed_grade']}</b> • <code>{prof['en_tag']}</code> | 🏦 <b>{data.get('source', 'Bitunix Futures')}</b>\n"
+            f"<i>[شیفت {shift_num}: {shift_count}/{SIGNALS_PER_SHIFT} | کل: {total_count}/{MAX_DAILY_SIGNALS}]</i>"
+            f"{spike_warning}\n"
+            f"━━━━━━━━━━━━━━━\n"
+            f"🪙 #{symbol_tag} | 📊 {prof['timeframe']} Vol: <b>{data['vol_ratio']:.1f}x</b> | 🏆 {data['grade']} (<b>{data['score']}/100</b>)\n"
+            f"⏱️ زمان تا TP1: <b>{prof['window_label']}</b> | ⚡ اهرم: <b>{leverage}x</b>\n"
+            f"⚠️ {prof['risk_text']}\n"
+            f"📍 <b>ENTRY:</b> <code>{entry_str}</code>\n"
+            f"🛑 <b>SL ({'+' if not is_long else '-'}{prof['sl_pct']*100:.1f}%):</b> <code>{sl_str}</code>\n"
+            f"📈 <b>تریلینگ:</b> فعال‌سازی در <b>+{prof['tp1_pct']*100:.1f}%</b> | پله۱: <b>+{trail1_pct:.1f}%</b> | پله۲: <b>+{trail2_pct:.1f}%</b> | بازگشت: <b>{cb_pct:.1f}%</b>\n"
+            f"🎯 <b>TAKE PROFIT:</b>\n"
+            f"🥇 TP1: <code>{tp1_str}</code> (<b>+{prof['tp1_pct']*100:.1f}%</b>) [تریل <b>+{trail1_pct:.1f}%</b>]\n"
+            f"🥈 TP2: <code>{tp2_str}</code> (<b>+{prof['tp2_pct']*100:.1f}%</b>) [تریل <b>+{trail2_pct:.1f}%</b>]\n"
+            f"🥉 TP3: <code>{tp3_str}</code> (<b>+{prof['tp3_pct']*100:.1f}%</b>)\n"
+            f"📊 <b>ROI @{leverage}x:</b> TP1 <b>+{roi1:.1f}%</b> | TP2 <b>+{roi2:.1f}%</b> | TP3 <b>+{roi3:.1f}%</b>\n"
+            f"⚖️ <b>R/R:</b> 1:{rr1} | 1:{rr2} | 1:{rr3}\n"
+            f"🧠 <i>AI ({data['ai_engine']}): {data['ai_thesis']}</i>\n"
+            f"⏱️ <code>{get_tehran_time_str()}</code>"
         )
 
         data['sl'] = sl
