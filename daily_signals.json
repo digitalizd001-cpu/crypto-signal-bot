@@ -1,6 +1,6 @@
 {
   "date": "2026-12-06",
-  "total_dispatched": 17,
+  "total_dispatched": 18,
   "shifts": {
     "1": {
       "count": 10,
@@ -18,7 +18,7 @@
       ]
     },
     "2": {
-      "count": 7,
+      "count": 8,
       "symbols": [
         "PROM/USDT",
         "1000LUNC/USDT",
@@ -26,7 +26,8 @@
         "HAEDAL/USDT",
         "MANTA/USDT",
         "MEME/USDT",
-        "EUL/USDT"
+        "EUL/USDT",
+        "METIS/USDT"
       ]
     },
     "3": {
