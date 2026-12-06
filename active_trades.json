@@ -373,5 +373,32 @@
     "timeout_warned": false,
     "opened_ts": 1796542333.152743,
     "opened_at": "11:02:13 | 2026/12/06"
+  },
+  "ACE/USDT": {
+    "mode": "ULTRA_FAST",
+    "direction": "SHORT",
+    "fa_speed": "\u0633\u06cc\u06af\u0646\u0627\u0644 \u0641\u0648\u0642 \u0633\u0631\u06cc\u0639",
+    "speed_grade": "GRADE S+ (ULTRA)",
+    "entry": 0.06348,
+    "sl": 0.06506699999999999,
+    "tp1": 0.05998859999999999,
+    "tp2": 0.058084199999999996,
+    "tp3": 0.055227599999999995,
+    "tp1_pct": 5.5,
+    "tp2_pct": 8.5,
+    "tp3_pct": 13.0,
+    "trail_tp1_pct": 0.015,
+    "trail_tp2_pct": 0.05,
+    "callback_pct": 1.8,
+    "sl_pct": 2.5,
+    "max_tp1_mins": 30,
+    "leverage": 5,
+    "tp1_hit": false,
+    "tp2_hit": false,
+    "risk_free": false,
+    "trailing_active": false,
+    "timeout_warned": false,
+    "opened_ts": 1796543201.255827,
+    "opened_at": "11:16:41 | 2026/12/06"
   }
 }
