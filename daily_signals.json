@@ -1,9 +1,9 @@
 {
   "date": "2026-12-07",
-  "total_dispatched": 9,
+  "total_dispatched": 10,
   "shifts": {
     "1": {
-      "count": 9,
+      "count": 10,
       "symbols": [
         "BLUR/USDT",
         "WLFI/USDT",
@@ -13,7 +13,8 @@
         "PORTAL/USDT",
         "1000PEPE/USDT",
         "EUL/USDT",
-        "MUBARAK/USDT"
+        "MUBARAK/USDT",
+        "VANA/USDT"
       ]
     },
     "2": {
