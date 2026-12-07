@@ -34,7 +34,7 @@ MOVE_PROFILES = {
         "trail_tp2_pct": 0.050,
         "callback_pct": 1.8,
         "max_tp1_mins": 30,
-        "risk_text": "🟡 ULTRA VELOCITY (نوسان لحظه‌ای)"
+        "risk_text": "🟡 ULTRA VELOCITY (آغاز موج لحظه‌ای)"
     },
     "FAST": {
         "fa_speed": "سیگنال سریع",
@@ -58,7 +58,7 @@ DAILY_TRACKER_FILE = "daily_signals.json"
 TRADES_STATE_FILE = "active_trades.json"
 OFFSET_FILE = "telegram_offset.json"
 
-# واچ‌لیست هماهنگ با قراردادهای فیوچرز بیتونیکس (شامل 1000PEPE/USDT و سایر نمادهای تاییدشده)
+# واچ‌لیست هماهنگ با قراردادهای فیوچرز بیتونیکس
 BASE_WATCHLIST = [
     # Tier 1: نمادهای پرتحرک ۶۰ روزه + اسپایک افراطی با هشدار
     "INIT/USDT", "SOPH/USDT", "GTC/USDT", "MMT/USDT", "BLUR/USDT",
@@ -450,7 +450,7 @@ class TradeLifecycleAgent:
 
 
 # =====================================================================
-# عامل تکنیکال متصل مستقیم به کندل‌های فیوچرز بیتونیکس
+# عامل تکنیکال متصل مستقیم به کندل‌های فیوچرز بیتونیکس + فیلتر Anti-Chase
 # =====================================================================
 class TechnicalAgent:
     def __init__(self):
@@ -587,12 +587,17 @@ class TechnicalAgent:
         up_pct = ((latest['close'] - latest['open']) / latest['open']) * 100 if latest['open'] > 0 else 0.0
         up_body = (latest['close'] - latest['open']) / candle_range if candle_range > 0 else 0.0
         up_breakout = bool(pd.notna(latest['prev_15_high']) and latest['close'] > latest['prev_15_high'])
-        up_cont = live_candle['close'] >= latest['close'] * 0.996
+        dist_high_pct = ((latest['prev_15_high'] - latest['close']) / latest['close']) * 100 if pd.notna(latest['prev_15_high']) and latest['close'] > 0 else 0.0
+        live_up_drift = ((live_candle['close'] - latest['close']) / latest['close']) * 100 if latest['close'] > 0 else 0.0
+        # ادامه سالم: نه ریزش کرده و نه بیش از 1.2% در کندل زنده فرار کرده است
+        up_cont = (-0.4 <= live_up_drift <= 1.2)
 
         down_pct = ((latest['open'] - latest['close']) / latest['open']) * 100 if latest['open'] > 0 else 0.0
         down_body = (latest['open'] - latest['close']) / candle_range if candle_range > 0 else 0.0
         down_breakdown = bool(pd.notna(latest['prev_15_low']) and latest['close'] < latest['prev_15_low'])
-        down_cont = live_candle['close'] <= latest['close'] * 1.004
+        dist_low_pct = ((latest['close'] - latest['prev_15_low']) / latest['close']) * 100 if pd.notna(latest['prev_15_low']) and latest['close'] > 0 else 0.0
+        live_dn_drift = ((latest['close'] - live_candle['close']) / latest['close']) * 100 if latest['close'] > 0 else 0.0
+        down_cont = (-0.4 <= live_dn_drift <= 1.2)
 
         rsi_val = float(latest['rsi']) if pd.notna(latest['rsi']) else 50.0
 
@@ -603,10 +608,12 @@ class TechnicalAgent:
             'up_pct': float(up_pct),
             'up_body': float(up_body),
             'up_breakout': up_breakout,
+            'dist_high_pct': float(dist_high_pct),
             'up_cont': bool(up_cont),
             'down_pct': float(down_pct),
             'down_body': float(down_body),
             'down_breakdown': down_breakdown,
+            'dist_low_pct': float(dist_low_pct),
             'down_cont': bool(down_cont)
         }
 
@@ -642,10 +649,10 @@ class MacroAIOfficerAgent:
         prompt = (
             f"Analyze {move_type} | {prof['en_tag']} on Bitunix Futures:\n"
             f"Symbol: {payload['symbol']} | TF: {prof['timeframe']} | Volume Surge: {payload['vol_ratio']:.1f}x | "
-            f"Candle Move: {payload['move_pct']:.2f}% | RSI: {payload['rsi']:.1f} | "
+            f"Initial Candle Move: {payload['move_pct']:.2f}% | RSI: {payload['rsi']:.1f} | "
             f"Orderbook Imbalance: {payload['imbalance']} | Whale L/S Ratio: {payload['top_ratio']}\n\n"
             f"Target: +{prof['tp1_pct']*100:.1f}% move within {prof['window_label']}.\n"
-            f"Confirm if momentum is strong and genuine (not a fakeout/dead-cat bounce).\n"
+            f"Confirm this is an early-stage breakout/breakdown with room to run (not already exhausted).\n"
             f"Start strictly with 'VERDICT: CONFIRMED' or 'VERDICT: REJECTED'. Add 1 short analytical sentence."
         )
         analysis = ""
@@ -674,7 +681,7 @@ class MacroAIOfficerAgent:
                 pass
 
         if not analysis:
-            return {"approved": True, "engine": "Bitunix Quant", "thesis": f"High-volume {prof['timeframe']} {move_type} breakout confirmed on Bitunix."}
+            return {"approved": True, "engine": "Bitunix Quant", "thesis": f"Early-stage {prof['timeframe']} {move_type} ignition confirmed on Bitunix."}
 
         approved = "CONFIRMED" in analysis.upper()
         thesis = analysis.replace("VERDICT: CONFIRMED", "").replace("VERDICT: REJECTED", "").strip()
@@ -786,6 +793,7 @@ def run_system():
         if symbol in dispatched_in_this_shift:
             continue
 
+        # ۱. مدل فوق سریع (5m) با فیلتر Anti-Chase (فقط آغاز موج، نه انتهای حرکت)
         try:
             ohlcv_5m, active_ex, source_name = tech_agent.fetch_candle_data(symbol, timeframe='5m')
             if ohlcv_5m:
@@ -793,12 +801,14 @@ def run_system():
                 imbalance = tech_agent.analyze_orderbook_imbalance(active_ex, symbol)
                 whale = WhaleAgent.inspect(symbol, period="5m")
 
+                near_high = m5['up_breakout'] or (0.0 <= m5['dist_high_pct'] <= 1.6)
                 if (
                     m5['vol_ratio'] >= 1.5
-                    and 0.8 <= m5['up_pct'] <= 4.5
+                    and 0.7 <= m5['up_pct'] <= 2.4
                     and m5['up_body'] >= 0.55
-                    and 48 <= m5['rsi'] <= 78
+                    and 48 <= m5['rsi'] <= 70
                     and m5['up_cont']
+                    and near_high
                     and (m5['up_breakout'] or imbalance >= 0.08)
                 ):
                     score = (
@@ -816,12 +826,14 @@ def run_system():
                     })
                     continue
 
+                near_low = m5['down_breakdown'] or (0.0 <= m5['dist_low_pct'] <= 1.6)
                 if (
                     m5['vol_ratio'] >= 1.5
-                    and 0.8 <= m5['down_pct'] <= 4.5
+                    and 0.7 <= m5['down_pct'] <= 2.4
                     and m5['down_body'] >= 0.55
-                    and 22 <= m5['rsi'] <= 52
+                    and 30 <= m5['rsi'] <= 52
                     and m5['down_cont']
+                    and near_low
                     and (m5['down_breakdown'] or imbalance <= -0.08)
                 ):
                     score = (
@@ -841,6 +853,7 @@ def run_system():
         except Exception as e:
             print(f"[5M SCAN ERROR {symbol}]: {e}")
 
+        # ۲. مدل سریع (15m - موج 1 تا 3 ساعته)
         try:
             ohlcv_15m, active_ex15, source_name15 = tech_agent.fetch_candle_data(symbol, timeframe='15m')
             if ohlcv_15m:
@@ -850,9 +863,9 @@ def run_system():
 
                 if (
                     m15['vol_ratio'] >= 1.35
-                    and 1.0 <= m15['up_pct'] <= 5.5
+                    and 1.0 <= m15['up_pct'] <= 4.2
                     and m15['up_body'] >= 0.55
-                    and 48 <= m15['rsi'] <= 76
+                    and 48 <= m15['rsi'] <= 74
                     and m15['up_cont']
                     and (m15['up_breakout'] or imbalance15 >= 0.08)
                 ):
@@ -873,9 +886,9 @@ def run_system():
 
                 if (
                     m15['vol_ratio'] >= 1.35
-                    and 1.0 <= m15['down_pct'] <= 5.5
+                    and 1.0 <= m15['down_pct'] <= 4.2
                     and m15['down_body'] >= 0.55
-                    and 24 <= m15['rsi'] <= 52
+                    and 26 <= m15['rsi'] <= 52
                     and m15['down_cont']
                     and (m15['down_breakdown'] or imbalance15 <= -0.08)
                 ):
