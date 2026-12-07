@@ -532,7 +532,7 @@
     "tp2_hit": false,
     "risk_free": false,
     "trailing_active": false,
-    "timeout_warned": false,
+    "timeout_warned": true,
     "opened_ts": 1796620625.045047,
     "opened_at": "08:47:05 | 2026/12/07"
   },
@@ -562,5 +562,32 @@
     "timeout_warned": false,
     "opened_ts": 1796622418.03251,
     "opened_at": "09:16:58 | 2026/12/07"
+  },
+  "1000CHEEMS/USDT": {
+    "mode": "ULTRA_FAST",
+    "direction": "SHORT",
+    "fa_speed": "\u0633\u06cc\u06af\u0646\u0627\u0644 \u0641\u0648\u0642 \u0633\u0631\u06cc\u0639",
+    "speed_grade": "GRADE S+ (ULTRA)",
+    "entry": 0.0003356,
+    "sl": 0.00034399,
+    "tp1": 0.000317142,
+    "tp2": 0.00030707400000000006,
+    "tp3": 0.00029197200000000004,
+    "tp1_pct": 5.5,
+    "tp2_pct": 8.5,
+    "tp3_pct": 13.0,
+    "trail_tp1_pct": 0.015,
+    "trail_tp2_pct": 0.05,
+    "callback_pct": 1.8,
+    "sl_pct": 2.5,
+    "max_tp1_mins": 30,
+    "leverage": 5,
+    "tp1_hit": false,
+    "tp2_hit": false,
+    "risk_free": false,
+    "trailing_active": false,
+    "timeout_warned": false,
+    "opened_ts": 1796623345.773073,
+    "opened_at": "09:32:25 | 2026/12/07"
   }
 }
