@@ -1,49 +1,20 @@
 {
-  "date": "2026-12-07",
-  "total_dispatched": 28,
+  "date": "2026-12-08",
+  "total_dispatched": 1,
   "shifts": {
     "1": {
-      "count": 10,
+      "count": 1,
       "symbols": [
-        "BLUR/USDT",
-        "WLFI/USDT",
-        "ACE/USDT",
-        "NIL/USDT",
-        "STRK/USDT",
-        "PORTAL/USDT",
-        "1000PEPE/USDT",
-        "EUL/USDT",
-        "MUBARAK/USDT",
-        "VANA/USDT"
+        "NEAR/USDT"
       ]
     },
     "2": {
-      "count": 10,
-      "symbols": [
-        "ZRO/USDT",
-        "STRK/USDT",
-        "SOPH/USDT",
-        "1000CHEEMS/USDT",
-        "YB/USDT",
-        "MUBARAK/USDT",
-        "AT/USDT",
-        "GTC/USDT",
-        "MEME/USDT",
-        "1000BONK/USDT"
-      ]
+      "count": 0,
+      "symbols": []
     },
     "3": {
-      "count": 8,
-      "symbols": [
-        "INJ/USDT",
-        "STRK/USDT",
-        "MMT/USDT",
-        "HAEDAL/USDT",
-        "YB/USDT",
-        "EUL/USDT",
-        "1000PEPE/USDT",
-        "ANIME/USDT"
-      ]
+      "count": 0,
+      "symbols": []
     }
   }
 }
