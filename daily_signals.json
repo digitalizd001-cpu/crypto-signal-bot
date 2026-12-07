@@ -1,6 +1,6 @@
 {
   "date": "2026-12-07",
-  "total_dispatched": 19,
+  "total_dispatched": 20,
   "shifts": {
     "1": {
       "count": 10,
@@ -18,7 +18,7 @@
       ]
     },
     "2": {
-      "count": 9,
+      "count": 10,
       "symbols": [
         "ZRO/USDT",
         "STRK/USDT",
@@ -28,7 +28,8 @@
         "MUBARAK/USDT",
         "AT/USDT",
         "GTC/USDT",
-        "MEME/USDT"
+        "MEME/USDT",
+        "1000BONK/USDT"
       ]
     },
     "3": {
