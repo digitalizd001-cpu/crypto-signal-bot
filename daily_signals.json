@@ -1,9 +1,9 @@
 {
   "date": "2026-12-08",
-  "total_dispatched": 9,
+  "total_dispatched": 10,
   "shifts": {
     "1": {
-      "count": 9,
+      "count": 10,
       "symbols": [
         "NEAR/USDT",
         "WLFI/USDT",
@@ -13,7 +13,8 @@
         "MEME/USDT",
         "MUBARAK/USDT",
         "GTC/USDT",
-        "1000CHEEMS/USDT"
+        "1000CHEEMS/USDT",
+        "EUL/USDT"
       ]
     },
     "2": {
