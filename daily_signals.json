@@ -1,16 +1,17 @@
 {
   "date": "2026-12-08",
-  "total_dispatched": 6,
+  "total_dispatched": 7,
   "shifts": {
     "1": {
-      "count": 6,
+      "count": 7,
       "symbols": [
         "NEAR/USDT",
         "WLFI/USDT",
         "YB/USDT",
         "ZRO/USDT",
         "VANA/USDT",
-        "MEME/USDT"
+        "MEME/USDT",
+        "MUBARAK/USDT"
       ]
     },
     "2": {
