@@ -1,6 +1,6 @@
 {
   "date": "2026-12-08",
-  "total_dispatched": 21,
+  "total_dispatched": 22,
   "shifts": {
     "1": {
       "count": 10,
@@ -30,12 +30,13 @@
       ]
     },
     "3": {
-      "count": 4,
+      "count": 5,
       "symbols": [
         "EUL/USDT",
         "MMT/USDT",
         "PORTAL/USDT",
-        "PUMP/USDT"
+        "PUMP/USDT",
+        "BEAMX/USDT"
       ]
     }
   }
