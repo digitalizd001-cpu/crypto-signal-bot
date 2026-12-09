@@ -1,6 +1,6 @@
 {
   "date": "2026-12-09",
-  "total_dispatched": 9,
+  "total_dispatched": 10,
   "shifts": {
     "1": {
       "count": 8,
@@ -16,9 +16,10 @@
       ]
     },
     "2": {
-      "count": 1,
+      "count": 2,
       "symbols": [
-        "1000CHEEMS/USDT"
+        "1000CHEEMS/USDT",
+        "BOME/USDT"
       ]
     },
     "3": {
