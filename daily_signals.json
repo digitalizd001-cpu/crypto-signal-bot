@@ -1,6 +1,6 @@
 {
   "date": "2026-12-09",
-  "total_dispatched": 18,
+  "total_dispatched": 19,
   "shifts": {
     "1": {
       "count": 8,
@@ -31,8 +31,10 @@
       ]
     },
     "3": {
-      "count": 0,
-      "symbols": []
+      "count": 1,
+      "symbols": [
+        "NEAR/USDT"
+      ]
     }
   }
 }
