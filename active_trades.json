@@ -424,7 +424,7 @@
     "tp2_hit": false,
     "risk_free": false,
     "trailing_active": false,
-    "timeout_warned": false,
+    "timeout_warned": true,
     "opened_ts": 1796842015.848234,
     "opened_at": "22:16:55 | 2026/12/09"
   },
@@ -454,5 +454,32 @@
     "timeout_warned": false,
     "opened_ts": 1796843812.786507,
     "opened_at": "22:46:52 | 2026/12/09"
+  },
+  "RUNE/USDT": {
+    "mode": "FAST",
+    "direction": "SHORT",
+    "fa_speed": "\u0633\u06cc\u06af\u0646\u0627\u0644 \u0633\u0631\u06cc\u0639",
+    "speed_grade": "GRADE A (FAST)",
+    "entry": 0.4554,
+    "sl": 0.471339,
+    "tp1": 0.42124500000000004,
+    "tp2": 0.40075200000000005,
+    "tp3": 0.37342800000000004,
+    "tp1_pct": 7.5,
+    "tp2_pct": 12.0,
+    "tp3_pct": 18.0,
+    "trail_tp1_pct": 0.02,
+    "trail_tp2_pct": 0.055,
+    "callback_pct": 2.5,
+    "sl_pct": 3.5000000000000004,
+    "max_tp1_mins": 180,
+    "leverage": 5,
+    "tp1_hit": false,
+    "tp2_hit": false,
+    "risk_free": false,
+    "trailing_active": false,
+    "timeout_warned": false,
+    "opened_ts": 1796844733.274403,
+    "opened_at": "23:02:13 | 2026/12/09"
   }
 }

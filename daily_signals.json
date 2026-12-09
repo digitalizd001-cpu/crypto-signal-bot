@@ -1,6 +1,6 @@
 {
   "date": "2026-12-09",
-  "total_dispatched": 27,
+  "total_dispatched": 28,
   "shifts": {
     "1": {
       "count": 8,
@@ -31,7 +31,7 @@
       ]
     },
     "3": {
-      "count": 9,
+      "count": 10,
       "symbols": [
         "NEAR/USDT",
         "ETH/USDT",
@@ -41,7 +41,8 @@
         "1000PEPE/USDT",
         "OP/USDT",
         "ENA/USDT",
-        "MMT/USDT"
+        "MMT/USDT",
+        "RUNE/USDT"
       ]
     }
   }
