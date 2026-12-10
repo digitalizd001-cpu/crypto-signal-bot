@@ -1,12 +1,13 @@
 {
   "date": "2026-12-11",
-  "total_dispatched": 2,
+  "total_dispatched": 3,
   "shifts": {
     "1": {
-      "count": 2,
+      "count": 3,
       "symbols": [
         "VANA/USDT",
-        "EUL/USDT"
+        "EUL/USDT",
+        "1000PEPE/USDT"
       ]
     },
     "2": {

@@ -319,5 +319,32 @@
     "timeout_warned": false,
     "opened_ts": 1796944617.312546,
     "opened_at": "02:46:57 | 2026/12/11"
+  },
+  "1000PEPE/USDT": {
+    "mode": "ULTRA_FAST",
+    "direction": "LONG",
+    "fa_speed": "\u0633\u06cc\u06af\u0646\u0627\u0644 \u0641\u0648\u0642 \u0633\u0631\u06cc\u0639",
+    "speed_grade": "GRADE S+ (ULTRA)",
+    "entry": 0.003652,
+    "sl": 0.0035607,
+    "tp1": 0.0038528599999999996,
+    "tp2": 0.0039624199999999995,
+    "tp3": 0.004126759999999999,
+    "tp1_pct": 5.5,
+    "tp2_pct": 8.5,
+    "tp3_pct": 13.0,
+    "trail_tp1_pct": 0.015,
+    "trail_tp2_pct": 0.05,
+    "callback_pct": 1.8,
+    "sl_pct": 2.5,
+    "max_tp1_mins": 30,
+    "leverage": 5,
+    "tp1_hit": false,
+    "tp2_hit": false,
+    "risk_free": false,
+    "trailing_active": false,
+    "timeout_warned": false,
+    "opened_ts": 1796945535.0245,
+    "opened_at": "03:02:15 | 2026/12/11"
   }
 }
