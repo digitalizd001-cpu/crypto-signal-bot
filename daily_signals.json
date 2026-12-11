@@ -1,6 +1,6 @@
 {
   "date": "2026-12-11",
-  "total_dispatched": 11,
+  "total_dispatched": 12,
   "shifts": {
     "1": {
       "count": 3,
@@ -11,7 +11,7 @@
       ]
     },
     "2": {
-      "count": 8,
+      "count": 9,
       "symbols": [
         "RUNE/USDT",
         "MUBARAK/USDT",
@@ -20,7 +20,8 @@
         "STRK/USDT",
         "HAEDAL/USDT",
         "BARD/USDT",
-        "ENA/USDT"
+        "ENA/USDT",
+        "VANA/USDT"
       ]
     },
     "3": {
