@@ -478,7 +478,7 @@
     "tp2_hit": false,
     "risk_free": false,
     "trailing_active": false,
-    "timeout_warned": false,
+    "timeout_warned": true,
     "opened_ts": 1797187619.64935,
     "opened_at": "22:16:59 | 2026/12/13"
   },
