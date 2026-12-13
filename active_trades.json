@@ -427,5 +427,32 @@
     "timeout_warned": false,
     "opened_ts": 1797124604.035185,
     "opened_at": "04:46:44 | 2026/12/13"
+  },
+  "VANA/USDT": {
+    "mode": "ULTRA_FAST",
+    "direction": "SHORT",
+    "fa_speed": "\u0633\u06cc\u06af\u0646\u0627\u0644 \u0641\u0648\u0642 \u0633\u0631\u06cc\u0639",
+    "speed_grade": "GRADE S+ (ULTRA)",
+    "entry": 0.6339,
+    "sl": 0.6497474999999999,
+    "tp1": 0.5990354999999999,
+    "tp2": 0.5800185,
+    "tp3": 0.551493,
+    "tp1_pct": 5.5,
+    "tp2_pct": 8.5,
+    "tp3_pct": 13.0,
+    "trail_tp1_pct": 0.015,
+    "trail_tp2_pct": 0.05,
+    "callback_pct": 1.8,
+    "sl_pct": 2.5,
+    "max_tp1_mins": 30,
+    "leverage": 5,
+    "tp1_hit": false,
+    "tp2_hit": false,
+    "risk_free": false,
+    "trailing_active": false,
+    "timeout_warned": false,
+    "opened_ts": 1797126416.61184,
+    "opened_at": "05:16:56 | 2026/12/13"
   }
 }
