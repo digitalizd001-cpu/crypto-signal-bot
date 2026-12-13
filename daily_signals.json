@@ -1,9 +1,9 @@
 {
   "date": "2026-12-13",
-  "total_dispatched": 8,
+  "total_dispatched": 9,
   "shifts": {
     "1": {
-      "count": 8,
+      "count": 9,
       "symbols": [
         "ROBO/USDT",
         "NEAR/USDT",
@@ -12,7 +12,8 @@
         "MMT/USDT",
         "VANA/USDT",
         "WLFI/USDT",
-        "BARD/USDT"
+        "BARD/USDT",
+        "INIT/USDT"
       ]
     },
     "2": {
