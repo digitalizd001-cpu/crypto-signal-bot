@@ -1,6 +1,6 @@
 {
   "date": "2026-12-14",
-  "total_dispatched": 9,
+  "total_dispatched": 10,
   "shifts": {
     "1": {
       "count": 4,
@@ -12,13 +12,14 @@
       ]
     },
     "2": {
-      "count": 5,
+      "count": 6,
       "symbols": [
         "1000RATS/USDT",
         "MUBARAK/USDT",
         "RUNE/USDT",
         "YB/USDT",
-        "WLFI/USDT"
+        "WLFI/USDT",
+        "PORTAL/USDT"
       ]
     },
     "3": {
