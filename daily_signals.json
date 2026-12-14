@@ -1,6 +1,6 @@
 {
   "date": "2026-12-14",
-  "total_dispatched": 17,
+  "total_dispatched": 18,
   "shifts": {
     "1": {
       "count": 4,
@@ -24,14 +24,15 @@
       ]
     },
     "3": {
-      "count": 6,
+      "count": 7,
       "symbols": [
         "PROM/USDT",
         "BARD/USDT",
         "RARE/USDT",
         "MMT/USDT",
         "RUNE/USDT",
-        "NEAR/USDT"
+        "NEAR/USDT",
+        "MUBARAK/USDT"
       ]
     }
   }
