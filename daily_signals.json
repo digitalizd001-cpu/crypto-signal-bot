@@ -1,6 +1,6 @@
 {
   "date": "2026-12-15",
-  "total_dispatched": 17,
+  "total_dispatched": 18,
   "shifts": {
     "1": {
       "count": 7,
@@ -27,11 +27,12 @@
       ]
     },
     "3": {
-      "count": 3,
+      "count": 4,
       "symbols": [
         "NIL/USDT",
         "1000PEPE/USDT",
-        "BLUR/USDT"
+        "BLUR/USDT",
+        "HUMA/USDT"
       ]
     }
   }
