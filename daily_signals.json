@@ -1,14 +1,15 @@
 {
   "date": "2026-12-15",
-  "total_dispatched": 4,
+  "total_dispatched": 5,
   "shifts": {
     "1": {
-      "count": 4,
+      "count": 5,
       "symbols": [
         "NEAR/USDT",
         "WLFI/USDT",
         "BARD/USDT",
-        "SOPH/USDT"
+        "SOPH/USDT",
+        "STRK/USDT"
       ]
     },
     "2": {
