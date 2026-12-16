@@ -1,6 +1,6 @@
 {
   "date": "2026-12-16",
-  "total_dispatched": 13,
+  "total_dispatched": 14,
   "shifts": {
     "1": {
       "count": 9,
@@ -17,12 +17,13 @@
       ]
     },
     "2": {
-      "count": 4,
+      "count": 5,
       "symbols": [
         "BEAMX/USDT",
         "1000CHEEMS/USDT",
         "RARE/USDT",
-        "ACE/USDT"
+        "ACE/USDT",
+        "1000PEPE/USDT"
       ]
     },
     "3": {
