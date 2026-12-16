@@ -1,13 +1,14 @@
 {
   "date": "2026-12-16",
-  "total_dispatched": 3,
+  "total_dispatched": 4,
   "shifts": {
     "1": {
-      "count": 3,
+      "count": 4,
       "symbols": [
         "MANTA/USDT",
         "STRK/USDT",
-        "BLUR/USDT"
+        "BLUR/USDT",
+        "TIA/USDT"
       ]
     },
     "2": {
