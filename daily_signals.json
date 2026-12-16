@@ -1,6 +1,6 @@
 {
   "date": "2026-12-16",
-  "total_dispatched": 17,
+  "total_dispatched": 18,
   "shifts": {
     "1": {
       "count": 9,
@@ -17,7 +17,7 @@
       ]
     },
     "2": {
-      "count": 8,
+      "count": 9,
       "symbols": [
         "BEAMX/USDT",
         "1000CHEEMS/USDT",
@@ -26,7 +26,8 @@
         "1000PEPE/USDT",
         "PROM/USDT",
         "METIS/USDT",
-        "HUMA/USDT"
+        "HUMA/USDT",
+        "1000FLOKI/USDT"
       ]
     },
     "3": {
