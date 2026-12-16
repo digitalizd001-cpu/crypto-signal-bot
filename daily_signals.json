@@ -1,6 +1,6 @@
 {
   "date": "2026-12-16",
-  "total_dispatched": 23,
+  "total_dispatched": 24,
   "shifts": {
     "1": {
       "count": 9,
@@ -32,12 +32,13 @@
       ]
     },
     "3": {
-      "count": 4,
+      "count": 5,
       "symbols": [
         "INIT/USDT",
         "PROM/USDT",
         "1000CHEEMS/USDT",
-        "TIA/USDT"
+        "TIA/USDT",
+        "ETH/USDT"
       ]
     }
   }
