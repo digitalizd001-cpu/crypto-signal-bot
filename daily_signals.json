@@ -1,9 +1,9 @@
 {
   "date": "2026-12-16",
-  "total_dispatched": 8,
+  "total_dispatched": 9,
   "shifts": {
     "1": {
-      "count": 8,
+      "count": 9,
       "symbols": [
         "MANTA/USDT",
         "STRK/USDT",
@@ -12,7 +12,8 @@
         "MEME/USDT",
         "ANIME/USDT",
         "WLD/USDT",
-        "OP/USDT"
+        "OP/USDT",
+        "BEAMX/USDT"
       ]
     },
     "2": {
