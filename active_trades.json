@@ -397,7 +397,7 @@
     "tp2_hit": false,
     "risk_free": false,
     "trailing_active": false,
-    "timeout_warned": false,
+    "timeout_warned": true,
     "opened_ts": 1797504407.838838,
     "opened_at": "14:16:47 | 2026/12/17"
   },
@@ -424,7 +424,7 @@
     "tp2_hit": false,
     "risk_free": false,
     "trailing_active": false,
-    "timeout_warned": false,
+    "timeout_warned": true,
     "opened_ts": 1797513398.053282,
     "opened_at": "16:46:38 | 2026/12/17"
   }
