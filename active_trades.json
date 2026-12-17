@@ -427,5 +427,32 @@
     "timeout_warned": false,
     "opened_ts": 1797498121.764381,
     "opened_at": "12:32:01 | 2026/12/17"
+  },
+  "BEAMX/USDT": {
+    "mode": "FAST",
+    "direction": "SHORT",
+    "fa_speed": "\u0633\u06cc\u06af\u0646\u0627\u0644 \u0633\u0631\u06cc\u0639",
+    "speed_grade": "GRADE A (FAST)",
+    "entry": 0.00347,
+    "sl": 0.0035914499999999995,
+    "tp1": 0.0032097500000000004,
+    "tp2": 0.0030536,
+    "tp3": 0.0028454,
+    "tp1_pct": 7.5,
+    "tp2_pct": 12.0,
+    "tp3_pct": 18.0,
+    "trail_tp1_pct": 0.02,
+    "trail_tp2_pct": 0.055,
+    "callback_pct": 2.5,
+    "sl_pct": 3.5000000000000004,
+    "max_tp1_mins": 180,
+    "leverage": 5,
+    "tp1_hit": false,
+    "tp2_hit": false,
+    "risk_free": false,
+    "trailing_active": false,
+    "timeout_warned": false,
+    "opened_ts": 1797504407.838838,
+    "opened_at": "14:16:47 | 2026/12/17"
   }
 }
