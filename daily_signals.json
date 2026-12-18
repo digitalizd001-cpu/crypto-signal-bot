@@ -1,6 +1,6 @@
 {
   "date": "2026-12-18",
-  "total_dispatched": 15,
+  "total_dispatched": 16,
   "shifts": {
     "1": {
       "count": 5,
@@ -24,12 +24,13 @@
       ]
     },
     "3": {
-      "count": 4,
+      "count": 5,
       "symbols": [
         "PROM/USDT",
         "YB/USDT",
         "ROBO/USDT",
-        "ETH/USDT"
+        "ETH/USDT",
+        "SOL/USDT"
       ]
     }
   }
