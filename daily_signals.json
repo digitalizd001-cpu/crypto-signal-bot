@@ -1,37 +1,20 @@
 {
-  "date": "2026-12-18",
-  "total_dispatched": 16,
+  "date": "2026-12-19",
+  "total_dispatched": 1,
   "shifts": {
     "1": {
-      "count": 5,
+      "count": 1,
       "symbols": [
-        "STRK/USDT",
-        "1000PEPE/USDT",
-        "WLFI/USDT",
-        "PUMP/USDT",
-        "BARD/USDT"
+        "VANA/USDT"
       ]
     },
     "2": {
-      "count": 6,
-      "symbols": [
-        "WLD/USDT",
-        "STRK/USDT",
-        "MMT/USDT",
-        "ROBO/USDT",
-        "INIT/USDT",
-        "MEME/USDT"
-      ]
+      "count": 0,
+      "symbols": []
     },
     "3": {
-      "count": 5,
-      "symbols": [
-        "PROM/USDT",
-        "YB/USDT",
-        "ROBO/USDT",
-        "ETH/USDT",
-        "SOL/USDT"
-      ]
+      "count": 0,
+      "symbols": []
     }
   }
 }
