@@ -158,33 +158,6 @@
     "opened_ts": 1797513398.053282,
     "opened_at": "16:46:38 | 2026/12/17"
   },
-  "MEME/USDT": {
-    "mode": "FAST",
-    "direction": "SHORT",
-    "fa_speed": "\u0633\u06cc\u06af\u0646\u0627\u0644 \u0633\u0631\u06cc\u0639",
-    "speed_grade": "GRADE A (FAST)",
-    "entry": 0.0003409,
-    "sl": 0.00035283149999999996,
-    "tp1": 0.0003153325,
-    "tp2": 0.000299992,
-    "tp3": 0.000279538,
-    "tp1_pct": 7.5,
-    "tp2_pct": 12.0,
-    "tp3_pct": 18.0,
-    "trail_tp1_pct": 0.02,
-    "trail_tp2_pct": 0.055,
-    "callback_pct": 2.5,
-    "sl_pct": 3.5000000000000004,
-    "max_tp1_mins": 180,
-    "leverage": 5,
-    "tp1_hit": false,
-    "tp2_hit": false,
-    "risk_free": false,
-    "trailing_active": false,
-    "timeout_warned": true,
-    "opened_ts": 1797594389.94742,
-    "opened_at": "15:16:29 | 2026/12/18"
-  },
   "ETH/USDT": {
     "mode": "FAST",
     "direction": "LONG",
@@ -235,7 +208,7 @@
     "tp2_hit": false,
     "risk_free": false,
     "trailing_active": false,
-    "timeout_warned": false,
+    "timeout_warned": true,
     "opened_ts": 1797612407.753242,
     "opened_at": "20:16:47 | 2026/12/18"
   }
