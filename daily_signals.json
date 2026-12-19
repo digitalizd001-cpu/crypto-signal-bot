@@ -1,13 +1,14 @@
 {
   "date": "2026-12-19",
-  "total_dispatched": 3,
+  "total_dispatched": 4,
   "shifts": {
     "1": {
-      "count": 3,
+      "count": 4,
       "symbols": [
         "VANA/USDT",
         "ETH/USDT",
-        "STRK/USDT"
+        "STRK/USDT",
+        "BOME/USDT"
       ]
     },
     "2": {
