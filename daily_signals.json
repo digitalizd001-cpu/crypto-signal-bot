@@ -1,6 +1,6 @@
 {
   "date": "2026-12-19",
-  "total_dispatched": 17,
+  "total_dispatched": 18,
   "shifts": {
     "1": {
       "count": 7,
@@ -28,10 +28,11 @@
       ]
     },
     "3": {
-      "count": 2,
+      "count": 3,
       "symbols": [
         "METIS/USDT",
-        "PUMP/USDT"
+        "PUMP/USDT",
+        "WLD/USDT"
       ]
     }
   }
