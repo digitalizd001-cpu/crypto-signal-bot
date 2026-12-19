@@ -1,6 +1,6 @@
 {
   "date": "2026-12-19",
-  "total_dispatched": 11,
+  "total_dispatched": 12,
   "shifts": {
     "1": {
       "count": 7,
@@ -15,12 +15,13 @@
       ]
     },
     "2": {
-      "count": 4,
+      "count": 5,
       "symbols": [
         "MMT/USDT",
         "AT/USDT",
         "WLFI/USDT",
-        "SOPH/USDT"
+        "SOPH/USDT",
+        "1000PEPE/USDT"
       ]
     },
     "3": {
