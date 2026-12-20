@@ -1,36 +1,20 @@
 {
-  "date": "2026-12-20",
-  "total_dispatched": 15,
+  "date": "2026-12-21",
+  "total_dispatched": 1,
   "shifts": {
     "1": {
-      "count": 4,
+      "count": 1,
       "symbols": [
-        "NEAR/USDT",
-        "MMT/USDT",
-        "MUBARAK/USDT",
-        "STRK/USDT"
+        "HAEDAL/USDT"
       ]
     },
     "2": {
-      "count": 6,
-      "symbols": [
-        "BEAMX/USDT",
-        "INIT/USDT",
-        "WLFI/USDT",
-        "SOPH/USDT",
-        "NEAR/USDT",
-        "MMT/USDT"
-      ]
+      "count": 0,
+      "symbols": []
     },
     "3": {
-      "count": 5,
-      "symbols": [
-        "1000FLOKI/USDT",
-        "BTC/USDT",
-        "ZRO/USDT",
-        "INIT/USDT",
-        "1000LUNC/USDT"
-      ]
+      "count": 0,
+      "symbols": []
     }
   }
 }
