@@ -292,5 +292,32 @@
     "timeout_warned": true,
     "opened_ts": 1797696123.430458,
     "opened_at": "19:32:03 | 2026/12/19"
+  },
+  "MUBARAK/USDT": {
+    "mode": "FAST",
+    "direction": "SHORT",
+    "fa_speed": "\u0633\u06cc\u06af\u0646\u0627\u0644 \u0633\u0631\u06cc\u0639",
+    "speed_grade": "GRADE A (FAST)",
+    "entry": 0.02807,
+    "sl": 0.02905245,
+    "tp1": 0.02596475,
+    "tp2": 0.0247016,
+    "tp3": 0.023017400000000004,
+    "tp1_pct": 7.5,
+    "tp2_pct": 12.0,
+    "tp3_pct": 18.0,
+    "trail_tp1_pct": 0.02,
+    "trail_tp2_pct": 0.055,
+    "callback_pct": 2.5,
+    "sl_pct": 3.5000000000000004,
+    "max_tp1_mins": 180,
+    "leverage": 5,
+    "tp1_hit": false,
+    "tp2_hit": false,
+    "risk_free": false,
+    "trailing_active": false,
+    "timeout_warned": false,
+    "opened_ts": 1797737503.777361,
+    "opened_at": "07:01:43 | 2026/12/20"
   }
 }
