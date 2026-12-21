@@ -373,5 +373,32 @@
     "timeout_warned": true,
     "opened_ts": 1797832917.232767,
     "opened_at": "09:31:57 | 2026/12/21"
+  },
+  "WLFI/USDT": {
+    "mode": "ULTRA_FAST",
+    "direction": "SHORT",
+    "fa_speed": "\u0633\u06cc\u06af\u0646\u0627\u0644 \u0641\u0648\u0642 \u0633\u0631\u06cc\u0639",
+    "speed_grade": "GRADE S+ (ULTRA)",
+    "entry": 0.006574,
+    "sl": 0.00673835,
+    "tp1": 0.00621243,
+    "tp2": 0.00601521,
+    "tp3": 0.00571938,
+    "tp1_pct": 5.5,
+    "tp2_pct": 8.5,
+    "tp3_pct": 13.0,
+    "trail_tp1_pct": 0.015,
+    "trail_tp2_pct": 0.05,
+    "callback_pct": 1.8,
+    "sl_pct": 2.5,
+    "max_tp1_mins": 30,
+    "leverage": 5,
+    "tp1_hit": false,
+    "tp2_hit": false,
+    "risk_free": false,
+    "trailing_active": false,
+    "timeout_warned": false,
+    "opened_ts": 1797838309.642801,
+    "opened_at": "11:01:49 | 2026/12/21"
   }
 }
