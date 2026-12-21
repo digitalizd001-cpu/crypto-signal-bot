@@ -1,6 +1,6 @@
 {
   "date": "2026-12-21",
-  "total_dispatched": 18,
+  "total_dispatched": 19,
   "shifts": {
     "1": {
       "count": 8,
@@ -30,9 +30,10 @@
       ]
     },
     "3": {
-      "count": 1,
+      "count": 2,
       "symbols": [
-        "BEAMX/USDT"
+        "BEAMX/USDT",
+        "MANTA/USDT"
       ]
     }
   }
