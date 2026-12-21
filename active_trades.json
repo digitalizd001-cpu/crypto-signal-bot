@@ -212,33 +212,6 @@
     "opened_ts": 1797799596.718388,
     "opened_at": "00:16:36 | 2026/12/21"
   },
-  "INIT/USDT": {
-    "mode": "FAST",
-    "direction": "SHORT",
-    "fa_speed": "\u0633\u06cc\u06af\u0646\u0627\u0644 \u0633\u0631\u06cc\u0639",
-    "speed_grade": "GRADE A (FAST)",
-    "entry": 0.31726,
-    "sl": 0.32836409999999994,
-    "tp1": 0.2934655,
-    "tp2": 0.2791888,
-    "tp3": 0.26015320000000003,
-    "tp1_pct": 7.5,
-    "tp2_pct": 12.0,
-    "tp3_pct": 18.0,
-    "trail_tp1_pct": 0.02,
-    "trail_tp2_pct": 0.055,
-    "callback_pct": 2.5,
-    "sl_pct": 3.5000000000000004,
-    "max_tp1_mins": 180,
-    "leverage": 5,
-    "tp1_hit": false,
-    "tp2_hit": false,
-    "risk_free": false,
-    "trailing_active": false,
-    "timeout_warned": true,
-    "opened_ts": 1797800534.190477,
-    "opened_at": "00:32:14 | 2026/12/21"
-  },
   "ZRO/USDT": {
     "mode": "FAST",
     "direction": "SHORT",
@@ -370,7 +343,7 @@
     "tp2_hit": false,
     "risk_free": false,
     "trailing_active": false,
-    "timeout_warned": false,
+    "timeout_warned": true,
     "opened_ts": 1797838309.642801,
     "opened_at": "11:01:49 | 2026/12/21"
   }
