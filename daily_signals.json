@@ -1,11 +1,12 @@
 {
   "date": "2026-12-22",
-  "total_dispatched": 1,
+  "total_dispatched": 2,
   "shifts": {
     "1": {
-      "count": 1,
+      "count": 2,
       "symbols": [
-        "GTC/USDT"
+        "GTC/USDT",
+        "WLD/USDT"
       ]
     },
     "2": {
