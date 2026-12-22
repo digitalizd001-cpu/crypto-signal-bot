@@ -1,6 +1,6 @@
 {
   "date": "2026-12-22",
-  "total_dispatched": 19,
+  "total_dispatched": 20,
   "shifts": {
     "1": {
       "count": 6,
@@ -28,12 +28,13 @@
       ]
     },
     "3": {
-      "count": 4,
+      "count": 5,
       "symbols": [
         "BLUR/USDT",
         "STRK/USDT",
         "MMT/USDT",
-        "TIA/USDT"
+        "TIA/USDT",
+        "NEAR/USDT"
       ]
     }
   }
