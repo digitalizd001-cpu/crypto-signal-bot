@@ -1,6 +1,6 @@
 {
   "date": "2026-12-22",
-  "total_dispatched": 10,
+  "total_dispatched": 11,
   "shifts": {
     "1": {
       "count": 6,
@@ -14,12 +14,13 @@
       ]
     },
     "2": {
-      "count": 4,
+      "count": 5,
       "symbols": [
         "BARD/USDT",
         "PORTAL/USDT",
         "PUMP/USDT",
-        "ZRO/USDT"
+        "ZRO/USDT",
+        "WLFI/USDT"
       ]
     },
     "3": {
