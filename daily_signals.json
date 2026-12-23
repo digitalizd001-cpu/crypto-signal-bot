@@ -1,42 +1,20 @@
 {
-  "date": "2026-12-23",
-  "total_dispatched": 21,
+  "date": "2026-12-24",
+  "total_dispatched": 1,
   "shifts": {
     "1": {
-      "count": 8,
+      "count": 1,
       "symbols": [
-        "NEAR/USDT",
-        "ENA/USDT",
-        "OP/USDT",
-        "PUMP/USDT",
-        "PROM/USDT",
-        "TIA/USDT",
-        "PORTAL/USDT",
-        "YB/USDT"
+        "MMT/USDT"
       ]
     },
     "2": {
-      "count": 3,
-      "symbols": [
-        "BEAMX/USDT",
-        "PUMP/USDT",
-        "BOME/USDT"
-      ]
+      "count": 0,
+      "symbols": []
     },
     "3": {
-      "count": 10,
-      "symbols": [
-        "MMT/USDT",
-        "BOME/USDT",
-        "NEAR/USDT",
-        "AT/USDT",
-        "RARE/USDT",
-        "STRK/USDT",
-        "WLD/USDT",
-        "ZRO/USDT",
-        "INJ/USDT",
-        "BLUR/USDT"
-      ]
+      "count": 0,
+      "symbols": []
     }
   }
 }
