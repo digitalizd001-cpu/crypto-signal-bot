@@ -1,16 +1,17 @@
 {
   "date": "2026-12-23",
-  "total_dispatched": 6,
+  "total_dispatched": 7,
   "shifts": {
     "1": {
-      "count": 6,
+      "count": 7,
       "symbols": [
         "NEAR/USDT",
         "ENA/USDT",
         "OP/USDT",
         "PUMP/USDT",
         "PROM/USDT",
-        "TIA/USDT"
+        "TIA/USDT",
+        "PORTAL/USDT"
       ]
     },
     "2": {
