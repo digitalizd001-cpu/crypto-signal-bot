@@ -191,7 +191,7 @@
     "fa_speed": "\u0633\u06cc\u06af\u0646\u0627\u0644 \u0633\u0631\u06cc\u0639",
     "speed_grade": "GRADE A (FAST)",
     "entry": 0.11862,
-    "sl": 0.1209924,
+    "sl": 0.1251441,
     "tp1": 0.1275165,
     "tp2": 0.1328544,
     "tp3": 0.1399716,
@@ -205,7 +205,7 @@
     "max_tp1_mins": 180,
     "leverage": 5,
     "tp1_hit": true,
-    "tp2_hit": false,
+    "tp2_hit": true,
     "risk_free": true,
     "trailing_active": true,
     "timeout_warned": true,
@@ -397,7 +397,7 @@
     "tp2_hit": false,
     "risk_free": false,
     "trailing_active": false,
-    "timeout_warned": false,
+    "timeout_warned": true,
     "opened_ts": 1798047999.849895,
     "opened_at": "21:16:39 | 2026/12/23"
   }
