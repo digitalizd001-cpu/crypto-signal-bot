@@ -1,6 +1,6 @@
 {
   "date": "2026-12-24",
-  "total_dispatched": 8,
+  "total_dispatched": 9,
   "shifts": {
     "1": {
       "count": 6,
@@ -14,10 +14,11 @@
       ]
     },
     "2": {
-      "count": 2,
+      "count": 3,
       "symbols": [
         "STRK/USDT",
-        "VANA/USDT"
+        "VANA/USDT",
+        "ZRO/USDT"
       ]
     },
     "3": {
