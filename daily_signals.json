@@ -1,14 +1,15 @@
 {
   "date": "2026-12-24",
-  "total_dispatched": 4,
+  "total_dispatched": 5,
   "shifts": {
     "1": {
-      "count": 4,
+      "count": 5,
       "symbols": [
         "MMT/USDT",
         "SOPH/USDT",
         "1000RATS/USDT",
-        "PUMP/USDT"
+        "PUMP/USDT",
+        "MEME/USDT"
       ]
     },
     "2": {
