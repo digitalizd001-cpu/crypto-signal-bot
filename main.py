@@ -18,7 +18,7 @@ BITUNIX_KLINE_URL = "https://fapi.bitunix.com/api/v1/futures/market/kline"
 MAX_DAILY_SIGNALS = 30
 SIGNALS_PER_SHIFT = 10
 
-NEAR_EXTREME_PCT = float(os.getenv("NEAR_EXTREME_PCT", "3.0"))
+NEAR_EXTREME_PCT = float(os.getenv("NEAR_EXTREME_PCT", "1.5"))
 AT_EXTREME_PCT = float(os.getenv("AT_EXTREME_PCT", "0.35"))
 MIN_VOL_RATIO = float(os.getenv("MIN_VOL_RATIO", "1.35"))
 RANGE_ALERT_STATE_FILE = "range_7d_alerts.json"
@@ -443,4 +443,34 @@ def main():
         rep = fetch_7d_range_report(symbol, tech_agent, days=7)
         if rep and rep["status"] != "MID_RANGE":
             key = f"{symbol}:{rep['status']}"
-            if key not in sent_7
+            if key not in sent_7d_today:
+                dispatch_single_7d_extreme_alert(rep)
+                sent_7d_today.add(key)
+                stats["7d_alerts"] += 1
+
+        for mode in ("ULTRA_FAST", "FAST"):
+            allowed, _ = ShiftQuotaManager.can_dispatch()
+            if not allowed:
+                stats["quota_blocked"] += 1
+                break
+            setup = evaluate_symbol_signal(tech_agent, symbol, mode, stats)
+            if not setup:
+                continue
+            ShiftQuotaManager.record_dispatch(symbol)
+            quota = ShiftQuotaManager.get_status()
+            shift_id = get_current_shift_id(get_tehran_datetime().hour)
+            s_cnt = quota["shifts"][str(shift_id)]["count"]
+            t_cnt = quota["total_dispatched"]
+            dispatch_pump_dump_signal(setup, shift_id, s_cnt, t_cnt)
+            stats["signals"] += 1
+
+        time.sleep(0.15)
+
+    with open(RANGE_ALERT_STATE_FILE, "w", encoding="utf-8") as f:
+        json.dump({"date": today, "sent": sorted(sent_7d_today)}, f, indent=2)
+
+    print(f"[DONE] {stats}")
+
+
+if __name__ == "__main__":
+    main()
