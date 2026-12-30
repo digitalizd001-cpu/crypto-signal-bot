@@ -1,38 +1,20 @@
 {
-  "date": "2026-12-30",
-  "total_dispatched": 17,
+  "date": "2026-12-31",
+  "total_dispatched": 1,
   "shifts": {
     "1": {
       "count": 1,
       "symbols": [
-        "BARD/USDT"
+        "YB/USDT"
       ]
     },
     "2": {
-      "count": 10,
-      "symbols": [
-        "HAEDAL/USDT",
-        "HAEDAL/USDT",
-        "STRK/USDT",
-        "METIS/USDT",
-        "1000RATS/USDT",
-        "METIS/USDT",
-        "METIS/USDT",
-        "INIT/USDT",
-        "INIT/USDT",
-        "ARKM/USDT"
-      ]
+      "count": 0,
+      "symbols": []
     },
     "3": {
-      "count": 6,
-      "symbols": [
-        "INIT/USDT",
-        "BLUR/USDT",
-        "ROBO/USDT",
-        "YB/USDT",
-        "HAEDAL/USDT",
-        "HAEDAL/USDT"
-      ]
+      "count": 0,
+      "symbols": []
     }
   }
 }
