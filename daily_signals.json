@@ -1,24 +1,20 @@
 {
-  "date": "2026-12-29",
-  "total_dispatched": 5,
+  "date": "2026-12-30",
+  "total_dispatched": 1,
   "shifts": {
     "1": {
-      "count": 0,
-      "symbols": []
+      "count": 1,
+      "symbols": [
+        "BARD/USDT"
+      ]
     },
     "2": {
       "count": 0,
       "symbols": []
     },
     "3": {
-      "count": 5,
-      "symbols": [
-        "MEME/USDT",
-        "METIS/USDT",
-        "HAEDAL/USDT",
-        "METIS/USDT",
-        "YB/USDT"
-      ]
+      "count": 0,
+      "symbols": []
     }
   }
 }
