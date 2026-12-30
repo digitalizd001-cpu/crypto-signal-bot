@@ -1,6 +1,6 @@
 {
   "date": "2026-12-30",
-  "total_dispatched": 2,
+  "total_dispatched": 5,
   "shifts": {
     "1": {
       "count": 1,
@@ -9,9 +9,12 @@
       ]
     },
     "2": {
-      "count": 1,
+      "count": 4,
       "symbols": [
-        "HAEDAL/USDT"
+        "HAEDAL/USDT",
+        "HAEDAL/USDT",
+        "STRK/USDT",
+        "METIS/USDT"
       ]
     },
     "3": {
