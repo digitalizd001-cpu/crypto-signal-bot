@@ -1,12 +1,16 @@
 {
   "date": "2026-12-31",
-  "total_dispatched": 2,
+  "total_dispatched": 6,
   "shifts": {
     "1": {
-      "count": 2,
+      "count": 6,
       "symbols": [
         "YB/USDT",
-        "ENA/USDT"
+        "ENA/USDT",
+        "BLUR/USDT",
+        "OP/USDT",
+        "ENA/USDT",
+        "WLD/USDT"
       ]
     },
     "2": {
