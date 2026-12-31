@@ -10,73 +10,58 @@ import requests
 
 TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
 TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
-GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 
 BITUNIX_KLINE_URL = "https://fapi.bitunix.com/api/v1/futures/market/kline"
 
 MAX_DAILY_SIGNALS = 30
 SIGNALS_PER_SHIFT = 10
+MAX_SAME_DIR_PER_SHIFT = 5
 
-NEAR_EXTREME_PCT = float(os.getenv("NEAR_EXTREME_PCT", "1.5"))
-AT_EXTREME_PCT = float(os.getenv("AT_EXTREME_PCT", "0.35"))
 MIN_VOL_RATIO = float(os.getenv("MIN_VOL_RATIO", "1.35"))
-RANGE_ALERT_STATE_FILE = "range_7d_alerts.json"
+MAX_OPPOSITE_WICK_RATIO = float(os.getenv("MAX_OPPOSITE_WICK_RATIO", "0.85"))
+
 DAILY_TRACKER_FILE = "daily_signals.json"
-TRADES_STATE_FILE = "active_trades.json"
+TRADES_HISTORY_FILE = "trades_history.json"
+REPORT_STATE_FILE = "winrate_reports.json"
 
 EXTREME_SPIKE_SYMBOLS = {"GTC/USDT", "RARE/USDT", "PORTAL/USDT", "ACE/USDT"}
 
 MOVE_PROFILES = {
     "ULTRA_FAST": {
         "fa_speed": "سیگنال فوق سریع",
-        "speed_grade": "GRADE S+ (ULTRA)",
-        "en_tag": "ULTRA-FAST (≤ 30m)",
         "timeframe": "5m",
         "min_move_pct": float(os.getenv("PUMP_DUMP_MIN_PCT_5M", "1.8")),
-        "window_label": "حداکثر ۳۰ دقیقه (≤ 30 Min)",
         "sl_pct": 0.025,
         "tp1_pct": 0.055,
         "tp2_pct": 0.085,
         "tp3_pct": 0.130,
-        "trail_tp1_pct": 0.015,
-        "trail_tp2_pct": 0.050,
-        "callback_pct": 1.8,
-        "max_tp1_mins": 30,
-        "risk_text": "🟡 ULTRA VELOCITY (آغاز موج لحظه‌ای)",
     },
     "FAST": {
         "fa_speed": "سیگنال سریع",
-        "speed_grade": "GRADE A (FAST)",
-        "en_tag": "FAST (1h - 3h)",
         "timeframe": "15m",
         "min_move_pct": float(os.getenv("PUMP_DUMP_MIN_PCT_15M", "2.5")),
-        "window_label": "۱ تا ۳ ساعت (1h - 3h)",
         "sl_pct": 0.035,
         "tp1_pct": 0.075,
         "tp2_pct": 0.120,
         "tp3_pct": 0.180,
-        "trail_tp1_pct": 0.020,
-        "trail_tp2_pct": 0.055,
-        "callback_pct": 2.5,
-        "max_tp1_mins": 180,
-        "risk_text": "🟠 HIGH MOMENTUM (موج تثبیتی)",
     },
 }
 
 BASE_WATCHLIST = [
+    # Tier 1: نمادهای پرتحرک ۶۰ روزه + اسپایک افراطی با هشدار
     "INIT/USDT", "SOPH/USDT", "GTC/USDT", "MMT/USDT", "BLUR/USDT",
     "HUMA/USDT", "RARE/USDT", "PROM/USDT", "ACE/USDT",
     "EUL/USDT", "HAEDAL/USDT", "BARD/USDT", "PORTAL/USDT", "STRK/USDT",
     "MEME/USDT", "TIA/USDT", "MANTA/USDT", "1000PEPE/USDT",
+    # Tier 2: نمادهای پرنوسان و میم‌های تاییدشده روی بیتونیکس
     "1000BONK/USDT", "1000SHIB/USDT", "1000FLOKI/USDT", "1000LUNC/USDT",
     "1000RATS/USDT", "1000SATS/USDT", "1000CAT/USDT", "1000CHEEMS/USDT",
     "BOME/USDT", "DODO/USDT", "BEAMX/USDT", "VANA/USDT", "YB/USDT",
     "ANIME/USDT", "NIL/USDT", "WLFI/USDT", "AT/USDT", "ROBO/USDT",
     "MUBARAK/USDT", "METIS/USDT", "NEAR/USDT", "OP/USDT", "ENA/USDT",
     "RUNE/USDT", "INJ/USDT", "ARKM/USDT", "WLD/USDT", "ZRO/USDT", "PUMP/USDT",
-    "PAXG/USDT", "XAU/USDT", "ETH/USDT", "SOL/USDT", "DOGE/USDT",
-    "BTC/USDT",
+    # Tier 3: طلا و نمادهای اضافه‌شده
+    "XAU/USDT", "SOL/USDT", "DOGE/USDT", "GALA/USDT", "4/USDT",
 ]
 
 
@@ -103,8 +88,8 @@ def get_tehran_time_str() -> str:
     return get_tehran_datetime().strftime("%H:%M:%S | %Y/%m/%d")
 
 
-def get_tehran_date_str() -> str:
-    return get_tehran_datetime().strftime("%Y-%m-%d")
+def get_tehran_date_str(dt: datetime | None = None) -> str:
+    return (dt or get_tehran_datetime()).strftime("%Y-%m-%d")
 
 
 def get_current_shift_id(hour: int) -> int:
@@ -116,31 +101,27 @@ def send_telegram(message: str) -> bool:
         print("[TELEGRAM ERROR]: Token or Chat ID not configured.")
         return False
     url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage"
-    chunks = [message[i : i + 3900] for i in range(0, len(message), 3900)]
-    ok = True
-    for chunk in chunks:
-        try:
-            res = requests.post(
-                url,
-                json={"chat_id": TELEGRAM_CHAT_ID, "text": chunk, "parse_mode": "HTML"},
-                timeout=12,
+    try:
+        res = requests.post(
+            url,
+            json={"chat_id": TELEGRAM_CHAT_ID, "text": message, "parse_mode": "HTML"},
+            timeout=12,
+        )
+        data = res.json() if res.content else {}
+        if not (res.status_code == 200 and data.get("ok")):
+            plain = (
+                message.replace("<b>", "").replace("</b>", "")
+                .replace("<i>", "").replace("</i>", "")
+                .replace("<code>", "").replace("</code>", "")
             )
-            data = res.json() if res.content else {}
-            if not (res.status_code == 200 and data.get("ok")):
-                plain = (
-                    chunk.replace("<b>", "").replace("</b>", "")
-                    .replace("<i>", "").replace("</i>", "")
-                    .replace("<code>", "").replace("</code>", "")
-                )
-                res2 = requests.post(url, json={"chat_id": TELEGRAM_CHAT_ID, "text": plain}, timeout=12)
-                if res2.status_code != 200:
-                    print(f"[TELEGRAM ERROR]: {res2.text}")
-                    ok = False
-        except Exception as exc:
-            print(f"[TELEGRAM EXCEPTION]: {exc}")
-            ok = False
-        time.sleep(0.35)
-    return ok
+            res2 = requests.post(url, json={"chat_id": TELEGRAM_CHAT_ID, "text": plain}, timeout=12)
+            if res2.status_code != 200:
+                print(f"[TELEGRAM ERROR]: {res2.text}")
+                return False
+        return True
+    except Exception as exc:
+        print(f"[TELEGRAM EXCEPTION]: {exc}")
+        return False
 
 
 class ShiftQuotaManager:
@@ -151,9 +132,9 @@ class ShiftQuotaManager:
             "date": today,
             "total_dispatched": 0,
             "shifts": {
-                "1": {"count": 0, "symbols": []},
-                "2": {"count": 0, "symbols": []},
-                "3": {"count": 0, "symbols": []},
+                "1": {"count": 0, "symbols": [], "LONG": 0, "SHORT": 0},
+                "2": {"count": 0, "symbols": [], "LONG": 0, "SHORT": 0},
+                "3": {"count": 0, "symbols": [], "LONG": 0, "SHORT": 0},
             },
         }
         if os.path.exists(DAILY_TRACKER_FILE):
@@ -167,22 +148,27 @@ class ShiftQuotaManager:
         return default_data
 
     @staticmethod
-    def can_dispatch() -> tuple[bool, str]:
+    def can_dispatch(direction: str | None = None) -> tuple[bool, str]:
         status = ShiftQuotaManager.get_status()
         shift_id = str(get_current_shift_id(get_tehran_datetime().hour))
         if status["total_dispatched"] >= MAX_DAILY_SIGNALS:
             return False, "daily_cap"
-        if status["shifts"][shift_id]["count"] >= SIGNALS_PER_SHIFT:
+        sh = status["shifts"][shift_id]
+        if sh["count"] >= SIGNALS_PER_SHIFT:
             return False, "shift_cap"
+        if direction and sh.get(direction, 0) >= MAX_SAME_DIR_PER_SHIFT:
+            return False, "shift_dir_cap"
         return True, "ok"
 
     @staticmethod
-    def record_dispatch(symbol: str):
+    def record_dispatch(symbol: str, direction: str):
         status = ShiftQuotaManager.get_status()
         shift_id = str(get_current_shift_id(get_tehran_datetime().hour))
         status["total_dispatched"] += 1
-        status["shifts"][shift_id]["count"] += 1
-        status["shifts"][shift_id]["symbols"].append(symbol)
+        sh = status["shifts"][shift_id]
+        sh["count"] += 1
+        sh["symbols"].append(symbol)
+        sh[direction] = sh.get(direction, 0) + 1
         with open(DAILY_TRACKER_FILE, "w", encoding="utf-8") as f:
             json.dump(status, f, indent=2)
 
@@ -215,7 +201,7 @@ class TechnicalAgent:
         try:
             resp = requests.get(
                 BITUNIX_KLINE_URL,
-                params={"symbol": b_sym, "interval": timeframe, "limit": min(max(limit, 15), 200)},
+                params={"symbol": b_sym, "interval": timeframe, "limit": min(max(limit, 25), 200)},
                 timeout=12,
             )
             resp.raise_for_status()
@@ -233,8 +219,8 @@ class TechnicalAgent:
                     for item in payload["data"]
                 ]
                 rows.sort(key=lambda r: r[0])
-                if len(rows) >= 7:
-                    return rows, None, "Bitunix Futures"
+                if len(rows) >= 25:
+                    return rows, "Bitunix Futures"
         except Exception:
             pass
 
@@ -244,11 +230,11 @@ class TechnicalAgent:
                 if s in ex.markets:
                     try:
                         rows = ex.fetch_ohlcv(s, timeframe=timeframe, limit=limit)
-                        if rows and len(rows) >= 30:
-                            return rows, ex, ex.id
+                        if rows and len(rows) >= 25:
+                            return rows, ex.id
                     except Exception:
                         continue
-        return None, None, ""
+        return None, ""
 
     def analyze_move_metrics(self, ohlcv) -> dict:
         df = pd.DataFrame(ohlcv, columns=["timestamp", "open", "high", "low", "close", "volume"])
@@ -263,20 +249,28 @@ class TechnicalAgent:
         vol_ma = latest["vol_ma20"] if pd.notna(latest["vol_ma20"]) and latest["vol_ma20"] > 0 else 0
         vol_ratio = (latest["volume"] / vol_ma) if vol_ma > 0 else 1.0
 
-        up_pct = ((latest["close"] - latest["open"]) / latest["open"]) * 100 if latest["open"] > 0 else 0.0
-        down_pct = ((latest["open"] - latest["close"]) / latest["open"]) * 100 if latest["open"] > 0 else 0.0
+        o, h, l, c = float(latest["open"]), float(latest["high"]), float(latest["low"]), float(latest["close"])
+        body = abs(c - o)
+        upper_wick = max(0.0, h - max(o, c))
+        lower_wick = max(0.0, min(o, c) - l)
 
-        up_breakout = bool(pd.notna(latest["prev_15_high"]) and latest["close"] > latest["prev_15_high"])
-        down_breakdown = bool(pd.notna(latest["prev_15_low"]) and latest["close"] < latest["prev_15_low"])
+        up_pct = ((c - o) / o) * 100 if o > 0 else 0.0
+        down_pct = ((o - c) / o) * 100 if o > 0 else 0.0
 
-        live_up_drift = ((live_candle["close"] - latest["close"]) / latest["close"]) * 100 if latest["close"] > 0 else 0.0
-        live_dn_drift = ((latest["close"] - live_candle["close"]) / latest["close"]) * 100 if latest["close"] > 0 else 0.0
+        up_breakout = bool(pd.notna(latest["prev_15_high"]) and c > latest["prev_15_high"])
+        down_breakdown = bool(pd.notna(latest["prev_15_low"]) and c < latest["prev_15_low"])
+
+        live_up_drift = ((float(live_candle["close"]) - c) / c) * 100 if c > 0 else 0.0
+        live_dn_drift = ((c - float(live_candle["close"])) / c) * 100 if c > 0 else 0.0
 
         return {
             "price": float(live_candle["close"]),
             "vol_ratio": float(vol_ratio),
             "up_pct": float(up_pct),
             "down_pct": float(down_pct),
+            "body": body,
+            "upper_wick": upper_wick,
+            "lower_wick": lower_wick,
             "up_breakout": up_breakout,
             "down_breakdown": down_breakdown,
             "up_cont": (-0.8 <= live_up_drift <= 2.0),
@@ -284,107 +278,149 @@ class TechnicalAgent:
         }
 
 
-def fetch_7d_range_report(symbol: str, tech_agent: TechnicalAgent, days: int = 7) -> dict | None:
-    ohlcv, _, source_name = tech_agent.fetch_candle_data(symbol, timeframe="1d", limit=18)
-    if not ohlcv:
-        return None
-    df = pd.DataFrame(ohlcv, columns=["ts", "open", "high", "low", "close", "volume"])
-    cutoff_ms = int((datetime.now(timezone.utc) - timedelta(days=days + 1)).timestamp() * 1000)
-    df_7d = df[df["ts"] >= cutoff_ms].tail(days).reset_index(drop=True)
-    if df_7d.empty:
-        df_7d = df.tail(days).reset_index(drop=True)
-    if df_7d.empty:
-        return None
+class WinRateTracker:
+    @staticmethod
+    def load_trades() -> list[dict]:
+        if os.path.exists(TRADES_HISTORY_FILE):
+            try:
+                with open(TRADES_HISTORY_FILE, "r", encoding="utf-8") as f:
+                    data = json.load(f)
+                    if isinstance(data, list):
+                        return data
+            except Exception:
+                pass
+        return []
 
-    high_7d = float(df_7d["high"].max())
-    low_7d = float(df_7d["low"].min())
-    cur_price = float(df_7d["close"].iloc[-1])
+    @staticmethod
+    def save_trades(trades: list[dict]) -> None:
+        with open(TRADES_HISTORY_FILE, "w", encoding="utf-8") as f:
+            json.dump(trades, f, indent=2)
 
-    high_date = datetime.fromtimestamp(int(df_7d.loc[df_7d["high"].idxmax(), "ts"]) / 1000, tz=timezone.utc).strftime("%Y-%m-%d")
-    low_date = datetime.fromtimestamp(int(df_7d.loc[df_7d["low"].idxmin(), "ts"]) / 1000, tz=timezone.utc).strftime("%Y-%m-%d")
+    @staticmethod
+    def record_signal(setup: dict, entry: float, sl: float, tp1: float) -> None:
+        trades = WinRateTracker.load_trades()
+        now_dt = get_tehran_datetime()
+        trades.append({
+            "id": f"{setup['symbol']}_{int(time.time())}",
+            "symbol": setup["symbol"],
+            "mode": setup["mode"],
+            "direction": setup["direction"],
+            "entry": entry,
+            "sl": sl,
+            "tp1": tp1,
+            "opened_at_ms": int(time.time() * 1000),
+            "opened_date": get_tehran_date_str(now_dt),
+            "status": "OPEN",
+            "closed_date": None,
+        })
+        WinRateTracker.save_trades(trades[-500:])
 
-    dist_low_pct = ((cur_price - low_7d) / low_7d * 100.0) if low_7d > 0 else 0.0
-    dist_high_pct = ((high_7d - cur_price) / high_7d * 100.0) if high_7d > 0 else 0.0
+    @staticmethod
+    def update_open_trades(tech_agent: TechnicalAgent) -> int:
+        trades = WinRateTracker.load_trades()
+        changed = 0
+        for t in trades:
+            if t.get("status") != "OPEN":
+                continue
+            ohlcv, _ = tech_agent.fetch_candle_data(t["symbol"], timeframe="15m", limit=96)
+            if not ohlcv:
+                continue
+            for row in ohlcv:
+                ts, _, hi, lo, _, _ = row
+                if ts <= t["opened_at_ms"]:
+                    continue
+                if t["direction"] == "LONG":
+                    if lo <= t["sl"]:
+                        t["status"] = "LOSS"
+                    elif hi >= t["tp1"]:
+                        t["status"] = "WIN"
+                else:
+                    if hi >= t["sl"]:
+                        t["status"] = "LOSS"
+                    elif lo <= t["tp1"]:
+                        t["status"] = "WIN"
+                if t["status"] != "OPEN":
+                    t["closed_date"] = get_tehran_date_str()
+                    changed += 1
+                    break
+        if changed:
+            WinRateTracker.save_trades(trades)
+        return changed
 
-    if dist_low_pct <= AT_EXTREME_PCT:
-        status = "AT_7D_LOW"
-    elif dist_high_pct <= AT_EXTREME_PCT:
-        status = "AT_7D_HIGH"
-    elif dist_low_pct <= NEAR_EXTREME_PCT:
-        status = "NEAR_7D_LOW"
-    elif dist_high_pct <= NEAR_EXTREME_PCT:
-        status = "NEAR_7D_HIGH"
-    else:
-        status = "MID_RANGE"
+    @staticmethod
+    def build_report(title: str, start_date: str, end_date: str) -> str:
+        trades = WinRateTracker.load_trades()
+        period = [t for t in trades if start_date <= t.get("opened_date", "") <= end_date]
+        wins = sum(1 for t in period if t["status"] == "WIN")
+        losses = sum(1 for t in period if t["status"] == "LOSS")
+        opens = sum(1 for t in period if t["status"] == "OPEN")
+        closed = wins + losses
+        wr = (wins / closed * 100.0) if closed > 0 else 0.0
 
-    daily_rows = []
-    for _, r in df_7d.iterrows():
-        d_str = datetime.fromtimestamp(int(r["ts"]) / 1000, tz=timezone.utc).strftime("%Y-%m-%d")
-        marks = []
-        if math.isclose(float(r["high"]), high_7d, rel_tol=1e-9):
-            marks.append("MAX7D")
-        if math.isclose(float(r["low"]), low_7d, rel_tol=1e-9):
-            marks.append("MIN7D")
-        mark_str = f" [{','.join(marks)}]" if marks else ""
-        daily_rows.append(
-            f"• <code>{d_str}</code>: L=<code>{format_dynamic_price(float(r['low']))}</code> | "
-            f"H=<code>{format_dynamic_price(float(r['high']))}</code> | "
-            f"C=<code>{format_dynamic_price(float(r['close']))}</code>{mark_str}"
+        return (
+            f"📊 <b>{title}</b>\n"
+            f"🗓 بازه: <code>{start_date}</code> تا <code>{end_date}</code>\n"
+            f"━━━━━━━━━━━━━━━\n"
+            f"• کل سیگنال‌ها: <b>{len(period)}</b>\n"
+            f"• برد (رسیده به TP1): <b>{wins}</b> ✅\n"
+            f"• باخت (رسیده به SL): <b>{losses}</b> ❌\n"
+            f"• در جریان (باز): <b>{opens}</b> ⏳\n"
+            f"• نرخ برد (Win Rate): <b>{wr:.1f}%</b>\n"
+            f"⏱️ <i>{get_tehran_time_str()}</i>"
         )
 
-    return {
-        "symbol": symbol,
-        "source": source_name,
-        "current_price": cur_price,
-        "high_7d": high_7d,
-        "high_7d_date": high_date,
-        "low_7d": low_7d,
-        "low_7d_date": low_date,
-        "dist_low_pct": dist_low_pct,
-        "dist_high_pct": dist_high_pct,
-        "status": status,
-        "daily_rows": daily_rows,
-    }
+    @staticmethod
+    def maybe_send_scheduled_reports() -> None:
+        now = get_tehran_datetime()
+        today = get_tehran_date_str(now)
+        yesterday = get_tehran_date_str(now - timedelta(days=1))
+        week_start = get_tehran_date_str(now - timedelta(days=7))
+        week_key = now.strftime("%Y-W%W")
 
+        state = {"last_daily": "", "last_weekly": ""}
+        if os.path.exists(REPORT_STATE_FILE):
+            try:
+                with open(REPORT_STATE_FILE, "r", encoding="utf-8") as f:
+                    state = json.load(f)
+            except Exception:
+                pass
 
-def dispatch_single_7d_extreme_alert(rep: dict) -> None:
-    if not rep or rep["status"] == "MID_RANGE":
-        return
-    tag_map = {
-        "AT_7D_LOW": "🔴 <b>در کف ۷ روزه (واچ LONG)</b>",
-        "NEAR_7D_LOW": "🟡 <b>نزدیک کف ۷ روزه (واچ LONG)</b>",
-        "AT_7D_HIGH": "🟢 <b>در سقف ۷ روزه (واچ SHORT)</b>",
-        "NEAR_7D_HIGH": "🟠 <b>نزدیک سقف ۷ روزه (واچ SHORT)</b>",
-    }
-    sym_tag = rep["symbol"].replace("/", "_")
-    msg = (
-        f"📍 <b>#{sym_tag}</b> | {tag_map.get(rep['status'], rep['status'])} | <i>{rep['source']}</i>\n"
-        f"━━━━━━━━━━━━━━━\n"
-        f"💵 قیمت فعلی: <code>{format_dynamic_price(rep['current_price'])}</code>\n"
-        f"📉 کف ۷ روزه: <code>{format_dynamic_price(rep['low_7d'])}</code> ({rep['low_7d_date']}) | فاصله: <b>+{rep['dist_low_pct']:.2f}%</b>\n"
-        f"📈 سقف ۷ روزه: <code>{format_dynamic_price(rep['high_7d'])}</code> ({rep['high_7d_date']}) | فاصله: <b>-{rep['dist_high_pct']:.2f}%</b>\n"
-        f"🗓️ <b>سقف و کف هر روز در ۷ روز گذشته:</b>\n"
-        + "\n".join(rep["daily_rows"])
-        + f"\n⏱️ <i>زمان تهران: {get_tehran_time_str()}</i>"
-    )
-    send_telegram(msg)
+        updated = False
+        if state.get("last_daily") != today:
+            send_telegram(WinRateTracker.build_report("گزارش روزانه وین‌ریت (دیروز)", yesterday, yesterday))
+            state["last_daily"] = today
+            updated = True
+
+        if now.weekday() == 4 and state.get("last_weekly") != week_key:
+            send_telegram(WinRateTracker.build_report("گزارش هفتگی وین‌ریت (۷ روز اخیر)", week_start, yesterday))
+            state["last_weekly"] = week_key
+            updated = True
+
+        if updated:
+            with open(REPORT_STATE_FILE, "w", encoding="utf-8") as f:
+                json.dump(state, f, indent=2)
 
 
 def evaluate_symbol_signal(tech_agent: TechnicalAgent, symbol: str, mode: str, stats: dict) -> dict | None:
     prof = MOVE_PROFILES[mode]
-    ohlcv, _, source_name = tech_agent.fetch_candle_data(symbol, timeframe=prof["timeframe"], limit=60)
+    ohlcv, source_name = tech_agent.fetch_candle_data(symbol, timeframe=prof["timeframe"], limit=60)
     if not ohlcv:
-        stats["no_data"] += 1
         return None
+
     m = tech_agent.analyze_move_metrics(ohlcv)
     min_move = prof["min_move_pct"]
+    min_vol = MIN_VOL_RATIO + (0.25 if symbol in EXTREME_SPIKE_SYMBOLS else 0.0)
 
-    if m["up_breakout"] and m["up_pct"] >= min_move and m["vol_ratio"] >= MIN_VOL_RATIO and m["up_cont"]:
+    if m["up_breakout"] and m["up_pct"] >= min_move and m["vol_ratio"] >= min_vol and m["up_cont"]:
         direction, move_pct = "LONG", m["up_pct"]
-    elif m["down_breakdown"] and m["down_pct"] >= min_move and m["vol_ratio"] >= MIN_VOL_RATIO and m["down_cont"]:
+        opp_wick = m["upper_wick"]
+    elif m["down_breakdown"] and m["down_pct"] >= min_move and m["vol_ratio"] >= min_vol and m["down_cont"]:
         direction, move_pct = "SHORT", m["down_pct"]
+        opp_wick = m["lower_wick"]
     else:
-        stats["filtered_out"] += 1
+        return None
+
+    if m["body"] > 0 and (opp_wick / m["body"]) > MAX_OPPOSITE_WICK_RATIO:
         return None
 
     return {
@@ -394,9 +430,49 @@ def evaluate_symbol_signal(tech_agent: TechnicalAgent, symbol: str, mode: str, s
         "price": m["price"],
         "move_pct": move_pct,
         "vol_ratio": m["vol_ratio"],
-        "leverage": 5,
         "source": source_name,
     }
+
+
+def diagnose_rejection(tech_agent: TechnicalAgent, symbol: str, mode: str, stats: dict) -> None:
+    prof = MOVE_PROFILES[mode]
+    ohlcv, _ = tech_agent.fetch_candle_data(symbol, timeframe=prof["timeframe"], limit=60)
+    if not ohlcv:
+        stats["no_data"] += 1
+        return
+
+    m = tech_agent.analyze_move_metrics(ohlcv)
+    min_move = prof["min_move_pct"]
+    min_vol = MIN_VOL_RATIO + (0.25 if symbol in EXTREME_SPIKE_SYMBOLS else 0.0)
+
+    if not (m["up_breakout"] or m["down_breakdown"]):
+        stats["no_breakout"] += 1
+        return
+    if m["up_breakout"]:
+        if m["up_pct"] < min_move:
+            stats["pct_low"] += 1
+            return
+        if m["vol_ratio"] < min_vol:
+            stats["vol_low"] += 1
+            return
+        if not m["up_cont"]:
+            stats["drift_reject"] += 1
+            return
+        opp_wick = m["upper_wick"]
+    else:
+        if m["down_pct"] < min_move:
+            stats["pct_low"] += 1
+            return
+        if m["vol_ratio"] < min_vol:
+            stats["vol_low"] += 1
+            return
+        if not m["down_cont"]:
+            stats["drift_reject"] += 1
+            return
+        opp_wick = m["lower_wick"]
+
+    if m["body"] > 0 and (opp_wick / m["body"]) > MAX_OPPOSITE_WICK_RATIO:
+        stats["wick_reject"] += 1
 
 
 def dispatch_pump_dump_signal(setup: dict, shift_num: int, shift_count: int, total_count: int) -> None:
@@ -404,70 +480,77 @@ def dispatch_pump_dump_signal(setup: dict, shift_num: int, shift_count: int, tot
     symbol_tag = setup["symbol"].replace("/", "_")
     is_long = setup["direction"] == "LONG"
     price = setup["price"]
+
     if is_long:
         dir_fa, dir_emoji = "پامپ (LONG — BUY)", "🟢"
         sl = price * (1.0 - prof["sl_pct"])
-        tp1, tp2, tp3 = price * (1.0 + prof["tp1_pct"]), price * (1.0 + prof["tp2_pct"]), price * (1.0 + prof["tp3_pct"])
+        tp1 = price * (1.0 + prof["tp1_pct"])
+        tp2 = price * (1.0 + prof["tp2_pct"])
+        tp3 = price * (1.0 + prof["tp3_pct"])
     else:
         dir_fa, dir_emoji = "دامپ (SHORT — SELL)", "🔴"
         sl = price * (1.0 + prof["sl_pct"])
-        tp1, tp2, tp3 = price * (1.0 - prof["tp1_pct"]), price * (1.0 - prof["tp2_pct"]), price * (1.0 - prof["tp3_pct"])
+        tp1 = price * (1.0 - prof["tp1_pct"])
+        tp2 = price * (1.0 - prof["tp2_pct"])
+        tp3 = price * (1.0 - prof["tp3_pct"])
 
     warn = "\n⚠️ <b>هشدار اسپایک افراطی</b>" if setup["symbol"] in EXTREME_SPIKE_SYMBOLS else ""
     msg = (
-        f"{dir_emoji} <b>{dir_fa}</b> | ⚡ <b>{prof['fa_speed']}</b>{warn}\n"
+        f"{dir_emoji} <b>{dir_fa}</b> | ⚡ <b>{prof['fa_speed']}</b> | <i>{setup['source']}</i>{warn}\n"
         f"<i>[شیفت {shift_num}: {shift_count}/{SIGNALS_PER_SHIFT} | کل: {total_count}/{MAX_DAILY_SIGNALS}]</i>\n"
         f"🪙 #{symbol_tag} | Vol: <b>{setup['vol_ratio']:.1f}x</b> | حرکت: <b>{setup['move_pct']:.2f}%</b>\n"
         f"ورود: <code>{format_dynamic_price(price)}</code> | SL: <code>{format_dynamic_price(sl)}</code>\n"
-        f"TP1: <code>{format_dynamic_price(tp1)}</code> | TP2: <code>{format_dynamic_price(tp2)}</code> | TP3: <code>{format_dynamic_price(tp3)}</code>"
+        f"TP1: <code>{format_dynamic_price(tp1)}</code> | TP2: <code>{format_dynamic_price(tp2)}</code> | TP3: <code>{format_dynamic_price(tp3)}</code>\n"
+        f"⏱️ <i>{get_tehran_time_str()}</i>"
     )
-    send_telegram(msg)
+    if send_telegram(msg):
+        WinRateTracker.record_signal(setup, price, sl, tp1)
+    time.sleep(0.35)
 
 
 def main():
     tech_agent = TechnicalAgent()
-    today = get_tehran_date_str()
-    sent_7d_today = set()
-    if os.path.exists(RANGE_ALERT_STATE_FILE):
-        try:
-            with open(RANGE_ALERT_STATE_FILE, "r", encoding="utf-8") as f:
-                st = json.load(f)
-                if st.get("date") == today:
-                    sent_7d_today = set(st.get("sent", []))
-        except Exception:
-            pass
 
-    stats = {"7d_alerts": 0, "signals": 0, "no_data": 0, "filtered_out": 0, "quota_blocked": 0}
+    closed_now = WinRateTracker.update_open_trades(tech_agent)
+    WinRateTracker.maybe_send_scheduled_reports()
+
+    stats = {
+        "closed_now": closed_now,
+        "signals": 0,
+        "no_data": 0,
+        "no_breakout": 0,
+        "pct_low": 0,
+        "vol_low": 0,
+        "drift_reject": 0,
+        "wick_reject": 0,
+        "quota_blocked": 0,
+    }
 
     for symbol in BASE_WATCHLIST:
-        rep = fetch_7d_range_report(symbol, tech_agent, days=7)
-        if rep and rep["status"] != "MID_RANGE":
-            key = f"{symbol}:{rep['status']}"
-            if key not in sent_7d_today:
-                dispatch_single_7d_extreme_alert(rep)
-                sent_7d_today.add(key)
-                stats["7d_alerts"] += 1
-
         for mode in ("ULTRA_FAST", "FAST"):
             allowed, _ = ShiftQuotaManager.can_dispatch()
             if not allowed:
                 stats["quota_blocked"] += 1
                 break
+
             setup = evaluate_symbol_signal(tech_agent, symbol, mode, stats)
             if not setup:
+                diagnose_rejection(tech_agent, symbol, mode, stats)
                 continue
-            ShiftQuotaManager.record_dispatch(symbol)
+
+            allowed_dir, _ = ShiftQuotaManager.can_dispatch(setup["direction"])
+            if not allowed_dir:
+                stats["quota_blocked"] += 1
+                continue
+
+            ShiftQuotaManager.record_dispatch(symbol, setup["direction"])
             quota = ShiftQuotaManager.get_status()
             shift_id = get_current_shift_id(get_tehran_datetime().hour)
             s_cnt = quota["shifts"][str(shift_id)]["count"]
             t_cnt = quota["total_dispatched"]
             dispatch_pump_dump_signal(setup, shift_id, s_cnt, t_cnt)
             stats["signals"] += 1
-
         time.sleep(0.15)
-
-    with open(RANGE_ALERT_STATE_FILE, "w", encoding="utf-8") as f:
-        json.dump({"date": today, "sent": sorted(sent_7d_today)}, f, indent=2)
 
     print(f"[DONE] {stats}")
 
