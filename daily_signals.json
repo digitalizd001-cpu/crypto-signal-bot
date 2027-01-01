@@ -1,6 +1,6 @@
 {
   "date": "2027-01-01",
-  "total_dispatched": 9,
+  "total_dispatched": 10,
   "shifts": {
     "1": {
       "count": 0,
@@ -21,14 +21,15 @@
       "SHORT": 0
     },
     "3": {
-      "count": 4,
+      "count": 5,
       "symbols": [
         "STRK/USDT",
         "1000CAT/USDT",
         "STRK/USDT",
-        "MEME/USDT"
+        "MEME/USDT",
+        "INIT/USDT"
       ],
-      "LONG": 2,
+      "LONG": 3,
       "SHORT": 2
     }
   }
