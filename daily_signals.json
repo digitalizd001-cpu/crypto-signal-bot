@@ -1,14 +1,15 @@
 {
   "date": "2027-01-02",
-  "total_dispatched": 1,
+  "total_dispatched": 2,
   "shifts": {
     "1": {
-      "count": 1,
+      "count": 2,
       "symbols": [
-        "DOGE/USDT"
+        "DOGE/USDT",
+        "WLD/USDT"
       ],
       "LONG": 0,
-      "SHORT": 1
+      "SHORT": 2
     },
     "2": {
       "count": 0,
