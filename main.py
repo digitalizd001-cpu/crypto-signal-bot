@@ -373,9 +373,11 @@ class WinRateTracker:
     def maybe_send_scheduled_reports() -> None:
         now = get_tehran_datetime()
         today = get_tehran_date_str(now)
-        yesterday = get_tehran_date_str(now - timedelta(days=1))
-        week_start = get_tehran_date_str(now - timedelta(days=7))
+        week_start = get_tehran_date_str(now - timedelta(days=6))
         week_key = now.strftime("%Y-W%W")
+
+        is_end_of_day = (now.hour == 23 and now.minute >= 45)
+        is_end_of_week = (now.weekday() == 4 and is_end_of_day)
 
         state = {"last_daily": "", "last_weekly": ""}
         if os.path.exists(REPORT_STATE_FILE):
@@ -386,13 +388,13 @@ class WinRateTracker:
                 pass
 
         updated = False
-        if state.get("last_daily") != today:
-            send_telegram(WinRateTracker.build_report("گزارش روزانه وین‌ریت (دیروز)", yesterday, yesterday))
+        if is_end_of_day and state.get("last_daily") != today:
+            send_telegram(WinRateTracker.build_report("گزارش روزانه وین‌ریت", today, today))
             state["last_daily"] = today
             updated = True
 
-        if now.weekday() == 4 and state.get("last_weekly") != week_key:
-            send_telegram(WinRateTracker.build_report("گزارش هفتگی وین‌ریت (۷ روز اخیر)", week_start, yesterday))
+        if is_end_of_week and state.get("last_weekly") != week_key:
+            send_telegram(WinRateTracker.build_report("گزارش هفتگی وین‌ریت (۷ روز اخیر)", week_start, today))
             state["last_weekly"] = week_key
             updated = True
 
