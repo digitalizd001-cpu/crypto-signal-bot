@@ -1,37 +1,26 @@
 {
-  "date": "2027-01-01",
-  "total_dispatched": 11,
+  "date": "2027-01-02",
+  "total_dispatched": 1,
   "shifts": {
     "1": {
+      "count": 1,
+      "symbols": [
+        "DOGE/USDT"
+      ],
+      "LONG": 0,
+      "SHORT": 1
+    },
+    "2": {
       "count": 0,
       "symbols": [],
       "LONG": 0,
       "SHORT": 0
     },
-    "2": {
-      "count": 5,
-      "symbols": [
-        "1000RATS/USDT",
-        "1000CAT/USDT",
-        "1000CHEEMS/USDT",
-        "1000CHEEMS/USDT",
-        "STRK/USDT"
-      ],
-      "LONG": 5,
-      "SHORT": 0
-    },
     "3": {
-      "count": 6,
-      "symbols": [
-        "STRK/USDT",
-        "1000CAT/USDT",
-        "STRK/USDT",
-        "MEME/USDT",
-        "INIT/USDT",
-        "INIT/USDT"
-      ],
-      "LONG": 4,
-      "SHORT": 2
+      "count": 0,
+      "symbols": [],
+      "LONG": 0,
+      "SHORT": 0
     }
   }
 }
