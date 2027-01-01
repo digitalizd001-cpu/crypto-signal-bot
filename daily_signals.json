@@ -1,6 +1,6 @@
 {
   "date": "2027-01-01",
-  "total_dispatched": 4,
+  "total_dispatched": 5,
   "shifts": {
     "1": {
       "count": 0,
@@ -9,14 +9,15 @@
       "SHORT": 0
     },
     "2": {
-      "count": 4,
+      "count": 5,
       "symbols": [
         "1000RATS/USDT",
         "1000CAT/USDT",
         "1000CHEEMS/USDT",
-        "1000CHEEMS/USDT"
+        "1000CHEEMS/USDT",
+        "STRK/USDT"
       ],
-      "LONG": 4,
+      "LONG": 5,
       "SHORT": 0
     },
     "3": {
