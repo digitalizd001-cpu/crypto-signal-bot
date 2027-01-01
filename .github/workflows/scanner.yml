@@ -2,7 +2,7 @@ name: Multi-Agent Crypto Scanner
 
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    - cron: '*/5 * * * *'
   workflow_dispatch:
   repository_dispatch:
     types: [run-scanner]
@@ -48,7 +48,7 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git add active_trades.json trade_history.json telegram_offset.json daily_signals.json || true
+          git add active_trades.json trade_history.json trades_history.json winrate_reports.json telegram_offset.json daily_signals.json || true
           if git diff --staged --quiet; then
             echo "No state changes to commit."
           else
